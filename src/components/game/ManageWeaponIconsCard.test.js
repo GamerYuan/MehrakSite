@@ -3,6 +3,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import PrimeVue from "primevue/config";
 import ManageWeaponIconsCard from "./ManageWeaponIconsCard.vue";
 import { GAME_VIEW_KEY } from "../../composables/game/injectKey";
+import { useWeaponIcons } from "../../composables/game/useWeaponIcons";
+
+const apiFetch = vi.hoisted(() => vi.fn());
+vi.mock("../../composables/useApi", () => ({ useApi: () => ({ apiFetch }) }));
+vi.mock("primevue/useconfirm", () => ({ useConfirm: () => ({}) }));
 
 const flush = async () => {
   await nextTick();
@@ -31,6 +36,18 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
+const button = (root, label) =>
+  [...root.querySelectorAll("button")].find((el) => el.textContent.trim() === label);
+
+const mountCard = (gv) => {
+  host = document.createElement("div");
+  document.body.append(host);
+  app = createApp(ManageWeaponIconsCard);
+  app.use(PrimeVue);
+  app.provide(GAME_VIEW_KEY, gv);
+  app.mount(host);
+};
+
 const mountSelector = async () => {
   const gv = reactive({
     filteredWeapons: Array.from({ length: 100 }, (_, index) => ({ id: 11_001 + index })),
@@ -40,16 +57,59 @@ const mountSelector = async () => {
     selectedRarities: [],
     showOnlyMissingAscended: false,
   });
-  host = document.createElement("div");
-  document.body.append(host);
-  app = createApp(ManageWeaponIconsCard);
-  app.use(PrimeVue);
-  app.provide(GAME_VIEW_KEY, gv);
-  app.mount(host);
+  mountCard(gv);
   host.querySelector('[role="combobox"]').click();
   await flush();
   return gv;
 };
+
+it("previews and offers the processed PNG for upload without fetching a blob URL", async () => {
+  vi.stubGlobal(
+    "ResizeObserver",
+    class {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    },
+  );
+  const png = new globalThis.Blob(["processed image"], { type: "image/png" });
+  apiFetch.mockResolvedValueOnce({ ok: true, blob: async () => png });
+  vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ blob: async () => png }));
+  const createObjectURL = vi.fn().mockReturnValueOnce("blob:source").mockReturnValue("blob:result");
+  vi.stubGlobal(
+    "URL",
+    class extends URL {
+      static createObjectURL = createObjectURL;
+      static revokeObjectURL = vi.fn();
+    },
+  );
+  const gv = reactive(useWeaponIcons({ hasWeaponIcons: true }));
+  gv.weapons = [{ id: 11_051, hasBase: true, hasAscended: false }];
+  gv.selectedWeaponId = 11_051;
+  gv.confirmUploadWeaponIcon = vi.fn().mockResolvedValue(true);
+  mountCard(gv);
+
+  button(host, "Upload Source").click();
+  await flush();
+  const input = document.querySelector("#weapon-file-process");
+  const source = new globalThis.File(["source"], "source.png", { type: "image/png" });
+  Object.defineProperty(input, "files", { value: [source] });
+  input.dispatchEvent(new globalThis.Event("change"));
+  await flush();
+  button(document, "Process").click();
+  await vi.waitFor(() => expect(input.isConnected).toBe(false));
+
+  expect(fetch).not.toHaveBeenCalled();
+  expect(button(host, "Compare")).toBeDefined();
+  expect(host.querySelector('img[alt="Ascended weapon icon"]').src).toBe("blob:result");
+  button(host, "Upload").click();
+  await flush();
+  const [[key, file]] = gv.confirmUploadWeaponIcon.mock.calls;
+  expect(key).toBe("weapon_ascended_11051.png");
+  expect(file).toMatchObject({ name: key, type: "image/png", size: png.size });
+  expect(createObjectURL).toHaveBeenLastCalledWith(file);
+  expect(URL.revokeObjectURL).toHaveBeenCalledWith("blob:result");
+});
 
 describe("weapon selector navigation", () => {
   it("does not scroll a hovered option into view while browsing the list", async () => {
