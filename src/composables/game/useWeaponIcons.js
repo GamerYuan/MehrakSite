@@ -97,7 +97,7 @@ export function useWeaponIcons(config, _activeTab) {
     }
   };
 
-  // Process unprocessed ascended image, returns Blob URL for preview
+  // Keep the processed PNG for both preview and upload without fetching a blob URL.
   const processWeaponImage = async (weaponId, file) => {
     const formData = new FormData();
     formData.append("weaponId", weaponId);
@@ -112,7 +112,7 @@ export function useWeaponIcons(config, _activeTab) {
         throw buildError(data.error || "Failed to process image", response.status);
       }
       const blob = await response.blob();
-      return URL.createObjectURL(blob);
+      return new globalThis.File([blob], `weapon_ascended_${weaponId}.png`, { type: "image/png" });
     } catch (error) {
       handleApiError(error);
       return null;

@@ -32,13 +32,12 @@ const showUploadModal = ref(false);
 const uploadTab = ref("0");
 const selectedFile = ref(null);
 const filePreviewUrl = ref(null);
-const processedBlobUrl = ref(null);
 const processing = ref(false);
 const uploading = ref(false);
 const processFileInput = ref(null);
 const directFileInput = ref(null);
 
-// Ponytail: temp processed result shown in main view before server upload
+// Processed preview stays on the card after the source dialog closes.
 const tempProcessedUrl = ref(null);
 const tempProcessedFile = ref(null);
 
@@ -56,29 +55,24 @@ const onFileSelect = (file) => {
   selectedFile.value = file;
   if (filePreviewUrl.value) URL.revokeObjectURL(filePreviewUrl.value);
   filePreviewUrl.value = URL.createObjectURL(file);
-  if (processedBlobUrl.value) URL.revokeObjectURL(processedBlobUrl.value);
-  processedBlobUrl.value = null;
 };
 
 const handleProcess = async () => {
-  if (!selectedFile.value || !gv.selectedWeaponId) return;
+  const weaponId = gv.selectedWeaponId;
+  const source = selectedFile.value;
+  if (!source || !weaponId) return;
   processing.value = true;
-  const blobUrl = await gv.processWeaponImage(gv.selectedWeaponId, selectedFile.value);
-  processing.value = false;
-  if (!blobUrl) return;
+  try {
+    const file = await gv.processWeaponImage(weaponId, source);
+    if (!file || weaponId !== gv.selectedWeaponId || source !== selectedFile.value) return;
 
-  // Convert blob URL to File for later upload
-  const resp = await fetch(blobUrl);
-  const blob = await resp.blob();
-  const file = new globalThis.File([blob], `weapon_ascended_${gv.selectedWeaponId}.png`, {
-    type: "image/png",
-  });
-
-  // Set temp state and close modal
-  if (tempProcessedUrl.value) URL.revokeObjectURL(tempProcessedUrl.value);
-  tempProcessedUrl.value = blobUrl;
-  tempProcessedFile.value = file;
-  showUploadModal.value = false;
+    if (tempProcessedUrl.value) URL.revokeObjectURL(tempProcessedUrl.value);
+    tempProcessedUrl.value = URL.createObjectURL(file);
+    tempProcessedFile.value = file;
+    showUploadModal.value = false;
+  } finally {
+    processing.value = false;
+  }
 };
 
 const handleTempUpload = async () => {
@@ -111,8 +105,6 @@ const closeUploadModal = () => {
   selectedFile.value = null;
   if (filePreviewUrl.value) URL.revokeObjectURL(filePreviewUrl.value);
   filePreviewUrl.value = null;
-  if (processedBlobUrl.value) URL.revokeObjectURL(processedBlobUrl.value);
-  processedBlobUrl.value = null;
   processing.value = false;
   uploading.value = false;
   uploadTab.value = "0";
@@ -127,7 +119,6 @@ const onWeaponChange = () => {
 
 onBeforeUnmount(() => {
   if (filePreviewUrl.value) URL.revokeObjectURL(filePreviewUrl.value);
-  if (processedBlobUrl.value) URL.revokeObjectURL(processedBlobUrl.value);
   if (tempProcessedUrl.value) URL.revokeObjectURL(tempProcessedUrl.value);
 });
 </script>
@@ -338,10 +329,10 @@ onBeforeUnmount(() => {
 
               <!-- Large preview -->
               <div
-                v-if="filePreviewUrl || processedBlobUrl"
+                v-if="filePreviewUrl"
                 class="flex justify-center overflow-hidden rounded-(--radius-lg) border border-(--border-primary) bg-(--bg-surface-sunken)"
               >
-                <img :src="processedBlobUrl || filePreviewUrl" alt="Preview" class="max-h-64" />
+                <img :src="filePreviewUrl" alt="Preview" class="max-h-64" />
               </div>
 
               <div class="flex justify-end gap-2 mt-2">
@@ -353,18 +344,10 @@ onBeforeUnmount(() => {
                   @click="showUploadModal = false"
                 />
                 <Button
-                  v-if="!processedBlobUrl"
                   label="Process"
                   :disabled="!selectedFile || processing"
                   :loading="processing"
                   @click="handleProcess"
-                />
-                <Button
-                  v-else
-                  label="Upload"
-                  :loading="uploading"
-                  :disabled="uploading"
-                  @click="handleTempUpload"
                 />
               </div>
             </div>
