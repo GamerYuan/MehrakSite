@@ -113,6 +113,11 @@ export function useDocs() {
   });
 
   const toggleGame = (game) => {
+    if (selectedGames.value.length === SUPPORTED_GAMES.length) {
+      selectedGames.value = [game];
+      return;
+    }
+
     const index = selectedGames.value.indexOf(game);
     if (index !== -1) {
       if (selectedGames.value.length > 1) {

@@ -106,6 +106,47 @@ describe("useCommandExecution", () => {
     expect(execution.error.value.arcana).toBe("");
   });
 
+  it.each([
+    ["Annihilation Simulacrum", "as"],
+    ["Enigma of the Labyrinth", "zenkov"],
+  ])("generates a %s card with a single encoded attachment key", async (name, id) => {
+    const tab = gameConfigs.zzz.tabs.find((item) => item.name === name);
+    const execution = useCommandExecution(gameConfigs.zzz, ref(tab.id));
+    execution.profileId.value = "4";
+    execution.server.value = "Sar";
+    api.apiFetch.mockResolvedValue(
+      response({ state: "Complete", storageFileName: "cards/a #1?.jpg" }),
+    );
+
+    await execution.executeCommand();
+
+    expect(api.apiFetch).toHaveBeenCalledWith(`/zzz/${id}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ profileId: 4, server: "Sar" }),
+    });
+    expect(execution.resultImages.value[id]).toBe(
+      `${import.meta.env.VITE_APP_BACKEND_URL}/attachments/cards%2Fa%20%231%3F.jpg`,
+    );
+  });
+
+  it.each([
+    ["as", "Empty", null],
+    ["zenkov", "NotUnlocked", null],
+    ["as", "Complete", null],
+    ["zenkov", "Empty", "unexpected.jpg"],
+    ["as", undefined, "unexpected.jpg"],
+  ])("withholds the %s preview for state %s and key %s", async (id, state, storageFileName) => {
+    const execution = useCommandExecution(gameConfigs.zzz, ref(id));
+    api.apiFetch.mockResolvedValue(response({ state, storageFileName }));
+
+    await execution.executeCommand();
+
+    expect(execution.resultImages.value[id]).toBe("");
+    expect(execution.resultStates.value[id]).toBe(state ?? null);
+    expect(execution.showAuthModal.value).toBe(false);
+  });
+
   it("retries ZZZ character list after profile authentication", async () => {
     api.apiFetch
       .mockResolvedValueOnce(response({ code: "AUTH_REQUIRED" }, { ok: false, status: 403 }))
