@@ -122,6 +122,8 @@ const rawGameConfigs = {
       { id: "character", name: "Character", hasCharacterInput: true },
       { id: "shiyu", name: "Shiyu Defense" },
       { id: "da", name: "Deadly Assault" },
+      { id: "as", name: "Annihilation Simulacrum", requiresCompleteState: true },
+      { id: "zenkov", name: "Enigma of the Labyrinth", requiresCompleteState: true },
       { id: "charlist", name: "Character List" },
     ],
     characterPlaceholder: "e.g. Ellen",
