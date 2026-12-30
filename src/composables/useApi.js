@@ -1,4 +1,4 @@
-import { useToast } from "primevue/usetoast";
+import { useToast } from "@/components/ui/useToast";
 
 const MISSING_BACKEND_URL =
   "VITE_APP_BACKEND_URL is not defined. Check your environment variables.";

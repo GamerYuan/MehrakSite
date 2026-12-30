@@ -1,10 +1,11 @@
 <script setup>
-import AutoComplete from "primevue/autocomplete";
-import Button from "primevue/button";
-import Card from "primevue/card";
-import InputNumber from "primevue/inputnumber";
-import Message from "primevue/message";
-import Select from "primevue/select";
+import AppIcon from "@/components/ui/AppIcon.vue";
+import AutoComplete from "@/components/ui/AutoComplete.vue";
+import Button from "@/components/ui/Button.vue";
+import Card from "@/components/ui/Card.vue";
+import InputNumber from "@/components/ui/InputNumber.vue";
+import Alert from "@/components/ui/Alert.vue";
+import Select from "@/components/ui/Select.vue";
 import { computed } from "vue";
 import { useGameViewInject } from "../../composables/game/injectKey";
 
@@ -45,13 +46,9 @@ const serverOptions = computed(() => {
     </template>
     <template #content>
       <form class="command-form" @submit.prevent="gv.executeCommand()">
-        <Message
-          v-if="!gv.profilesLoading && !profileOptions.length"
-          severity="warn"
-          :closable="false"
-        >
+        <Alert v-if="!gv.profilesLoading && !profileOptions.length" severity="warn">
           Add a HoYoLAB profile before generating a card.
-        </Message>
+        </Alert>
         <div class="command-fields">
           <div class="field-grid">
             <div class="field-group">
@@ -91,7 +88,7 @@ const serverOptions = computed(() => {
                 No profiles are registered.
               </p>
               <RouterLink class="registry-link" to="/dashboard">
-                <i class="pi pi-users" aria-hidden="true"></i>
+                <AppIcon name="users" aria-hidden="true" />
                 Open profile registry
               </RouterLink>
             </div>
@@ -104,7 +101,6 @@ const serverOptions = computed(() => {
                 optionLabel="label"
                 optionValue="value"
                 fluid
-                class="h-full items-center"
                 :disabled="!gv.selectedProfile"
                 :invalid="Boolean(gv.validationErrors.server)"
                 :aria-describedby="
@@ -185,20 +181,14 @@ const serverOptions = computed(() => {
               gv.profilesLoading || !profileOptions.length || Boolean(gv.loading[tabConfig?.id])
             "
             fluid
-            icon="pi pi-bolt"
+            icon="bolt"
             class="execute-button"
           />
         </div>
       </form>
-      <Message
-        v-if="gv.error[tabConfig?.id]"
-        severity="error"
-        class="mt-2"
-        role="alert"
-        :closable="false"
-      >
+      <Alert v-if="gv.error[tabConfig?.id]" severity="error" class="mt-2" role="alert">
         {{ gv.error[tabConfig?.id] }}
-      </Message>
+      </Alert>
     </template>
   </Card>
 </template>

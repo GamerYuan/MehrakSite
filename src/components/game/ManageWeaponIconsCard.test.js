@@ -1,13 +1,12 @@
 import { createApp, nextTick, reactive } from "vue";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import PrimeVue from "primevue/config";
 import ManageWeaponIconsCard from "./ManageWeaponIconsCard.vue";
 import { GAME_VIEW_KEY } from "../../composables/game/injectKey";
 import { useWeaponIcons } from "../../composables/game/useWeaponIcons";
 
 const apiFetch = vi.hoisted(() => vi.fn());
 vi.mock("../../composables/useApi", () => ({ useApi: () => ({ apiFetch }) }));
-vi.mock("primevue/useconfirm", () => ({ useConfirm: () => ({}) }));
+vi.mock("@/components/ui/useConfirm", () => ({ useConfirm: () => ({}) }));
 
 const flush = async () => {
   await nextTick();
@@ -43,7 +42,6 @@ const mountCard = (gv) => {
   host = document.createElement("div");
   document.body.append(host);
   app = createApp(ManageWeaponIconsCard);
-  app.use(PrimeVue);
   app.provide(GAME_VIEW_KEY, gv);
   app.mount(host);
 };
@@ -96,6 +94,15 @@ it("previews and offers the processed PNG for upload without fetching a blob URL
   Object.defineProperty(input, "files", { value: [source] });
   input.dispatchEvent(new globalThis.Event("change"));
   await flush();
+  button(document, "Upload Processed").click();
+  await flush();
+  const directPanel = document.querySelector("#weapon-file-direct").closest('[role="tabpanel"]');
+  expect(directPanel.hidden).toBe(false);
+  expect(button(directPanel, "Upload").disabled).toBe(true);
+  button(document, "Process via Pipeline").click();
+  await flush();
+  expect(document.querySelector("#weapon-file-process")).toBe(input);
+  expect(input.closest('[role="tabpanel"]').textContent).toContain("source.png");
   button(document, "Process").click();
   await vi.waitFor(() => expect(input.isConnected).toBe(false));
 
@@ -121,7 +128,7 @@ describe("weapon selector navigation", () => {
       scrollIntoView.mockClear();
       const options = document.querySelectorAll('[role="option"]');
       expect(options.length).toBe(100);
-      options[50].dispatchEvent(new globalThis.MouseEvent("mousemove", { bubbles: true }));
+      options[50].dispatchEvent(new globalThis.MouseEvent("pointermove", { bubbles: true }));
       await flush();
       expect(scrollIntoView).not.toHaveBeenCalled();
     } finally {
@@ -133,15 +140,15 @@ describe("weapon selector navigation", () => {
   it("still selects a weapon with the pointer without hover focus", async () => {
     const gv = await mountSelector();
     const option = document.querySelectorAll('[role="option"]').item(50);
-    option.dispatchEvent(new globalThis.MouseEvent("mousemove", { bubbles: true }));
-    option.dispatchEvent(new globalThis.MouseEvent("mousedown", { bubbles: true }));
+    option.dispatchEvent(new globalThis.MouseEvent("pointermove", { bubbles: true }));
+    option.click();
     await flush();
     expect(gv.selectedWeaponId).toBe(11_051);
   });
 
   it("retains keyboard navigation, filtering, and weapon selection", async () => {
     const gv = await mountSelector();
-    const filter = document.querySelector('[role="searchbox"]');
+    const filter = document.querySelector('[role="combobox"]');
     expect(filter).not.toBeNull();
     filter.value = "11051";
     filter.dispatchEvent(new globalThis.Event("input", { bubbles: true }));

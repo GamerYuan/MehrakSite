@@ -1,4 +1,5 @@
 <script setup>
+import AppIcon from "@/components/ui/AppIcon.vue";
 import { computed } from "vue";
 import { gameMeta } from "../../configs/gameMeta";
 
@@ -28,7 +29,7 @@ const handleSearchInput = (event) => {
   <form class="search-bar" role="search" @submit.prevent>
     <div class="search-wrap">
       <label for="command-search">Search the command catalogue</label>
-      <i class="pi pi-search search-icon" aria-hidden="true"></i>
+      <AppIcon name="search" class="search-icon" aria-hidden="true" />
       <input
         id="command-search"
         type="text"

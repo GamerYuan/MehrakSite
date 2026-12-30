@@ -1,5 +1,5 @@
 <script setup>
-import Dialog from "primevue/dialog";
+import Dialog from "@/components/ui/Dialog.vue";
 
 const props = defineProps({
   visible: Boolean,
@@ -37,7 +37,7 @@ const emit = defineEmits(["update:visible"]);
   max-height: calc(100svh - 2rem);
 }
 
-.image-dialog .p-dialog-content {
+.image-dialog [data-slot="dialog-body"] {
   display: grid;
   min-height: 0;
   gap: var(--space-4);

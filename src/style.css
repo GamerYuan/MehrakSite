@@ -1,6 +1,27 @@
 @import "tailwindcss";
 @custom-variant dark (&:is(.dark *));
 
+@theme inline {
+  --color-background: var(--bg-surface);
+  --color-foreground: var(--text-primary);
+  --color-card: var(--card-surface);
+  --color-card-foreground: var(--text-primary);
+  --color-primary: var(--accent);
+  --color-primary-foreground: var(--accent-contrast);
+  --color-secondary: var(--bg-surface-sunken);
+  --color-secondary-foreground: var(--text-primary);
+  --color-muted: var(--bg-surface-raised);
+  --color-muted-foreground: var(--text-muted);
+  --color-popover: var(--bg-surface);
+  --color-popover-foreground: var(--text-primary);
+  --color-accent: var(--accent-soft);
+  --color-accent-foreground: var(--accent-strong);
+  --color-ring: var(--accent);
+  --color-input: var(--border-primary);
+  --color-border: var(--border-primary);
+  --color-destructive: var(--danger);
+}
+
 :root {
   color-scheme: light;
 
@@ -105,9 +126,9 @@
   --ring-dendro-strong: color-mix(in oklch, var(--accent) 32%, transparent);
 
   /* Type scale. */
-  --font-display: "Space Grotesk", Inter, "Segoe UI", sans-serif;
-  --font-body: Inter, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+  --font-display: "Space Grotesk Variable", "Inter Variable", "Segoe UI", sans-serif;
+  --font-body: "Inter Variable", "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono Variable", "Cascadia Code", Consolas, monospace;
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
   --text-base: 1rem;
@@ -251,19 +272,25 @@ body {
     color var(--motion-base) var(--ease-standard);
 }
 
-button,
-input,
-select,
-textarea {
-  font: inherit;
-}
+@layer base {
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
 
-:where(a, button, input, select, textarea, summary) {
-  font-size: max(var(--text-sm), 14px);
-}
+  :where(a, button, input, select, textarea, summary) {
+    font-size: max(var(--text-sm), 14px);
+  }
 
-:where(button, input, select, textarea) {
-  min-height: var(--control-size);
+  :where(button, input, select, textarea):not(
+    [role="checkbox"],
+    [type="checkbox"],
+    [type="range"]
+  ) {
+    min-height: var(--control-size);
+  }
 }
 
 h1,
@@ -308,26 +335,6 @@ li {
 
 ::-webkit-scrollbar-thumb:hover {
   background: var(--text-muted);
-}
-
-/* PrimeVue stays functional while sharing the Dendro-deck rhythm and materials. */
-.p-component {
-  font-family: var(--font-body);
-  line-height: var(--leading-body);
-}
-
-.p-button,
-.p-inputtext,
-.p-select,
-.p-textarea {
-  transition-duration: var(--motion-base);
-  transition-timing-function: var(--ease-standard);
-}
-
-.p-dialog-title,
-.p-card-title {
-  font-family: var(--font-display);
-  font-optical-sizing: auto;
 }
 
 /* Shared reusable helpers. */
@@ -398,18 +405,6 @@ li {
 .dendro-rings::after {
   inset: 36%;
   border-color: var(--ring-dendro-strong);
-}
-
-@media (max-width: 768px) {
-  .p-dialog {
-    width: calc(100vw - 2rem) !important;
-    max-width: none !important;
-    margin: 1rem;
-  }
-
-  .p-dialog-content {
-    overflow-x: auto;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

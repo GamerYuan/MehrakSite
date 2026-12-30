@@ -1,4 +1,5 @@
 <script setup>
+import AppIcon from "@/components/ui/AppIcon.vue";
 import { computed, ref } from "vue";
 import { discordInviteUrl } from "../configs/publicLinks";
 import { gameConfigs } from "../configs/gameConfigs";
@@ -45,10 +46,10 @@ const docsRoute = homepageDocsRoute;
             rel="noopener noreferrer"
             class="primary-action"
           >
-            Invite MehrakBot <i class="pi pi-arrow-up-right" aria-hidden="true"></i>
+            Invite MehrakBot <AppIcon name="arrow-up-right" aria-hidden="true" />
           </a>
           <RouterLink to="/docs?tab=commands" class="secondary-action">
-            Explore commands <i class="pi pi-arrow-right" aria-hidden="true"></i>
+            Explore commands <AppIcon name="arrow-right" aria-hidden="true" />
           </RouterLink>
         </div>
       </div>
@@ -127,7 +128,7 @@ const docsRoute = homepageDocsRoute;
             <p>{{ showcase.description }}</p>
             <div class="showcase-actions">
               <RouterLink :to="docsRoute(showcase)" class="text-link">
-                Read command docs <i class="pi pi-arrow-right" aria-hidden="true"></i>
+                Read command docs <AppIcon name="arrow-right" aria-hidden="true" />
               </RouterLink>
             </div>
           </div>
@@ -169,10 +170,10 @@ const docsRoute = homepageDocsRoute;
           rel="noopener noreferrer"
           class="primary-action"
         >
-          Invite MehrakBot <i class="pi pi-arrow-up-right" aria-hidden="true"></i>
+          Invite MehrakBot <AppIcon name="arrow-up-right" aria-hidden="true" />
         </a>
         <RouterLink to="/docs?tab=getting-started" class="secondary-action">
-          Start with the guide <i class="pi pi-arrow-right" aria-hidden="true"></i>
+          Start with the guide <AppIcon name="arrow-right" aria-hidden="true" />
         </RouterLink>
       </div>
     </section>

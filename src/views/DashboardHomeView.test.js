@@ -1,5 +1,4 @@
 import { createApp, nextTick } from "vue";
-import PrimeVue from "primevue/config";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const testState = vi.hoisted(() => ({
@@ -31,11 +30,11 @@ vi.mock("../composables/useAuth", async () => {
   };
 });
 
-vi.mock("primevue/useconfirm", () => ({
+vi.mock("@/components/ui/useConfirm", () => ({
   useConfirm: () => ({ require: vi.fn() }),
 }));
 
-vi.mock("primevue/button", async () => {
+vi.mock("@/components/ui/Button.vue", async () => {
   const { defineComponent, h } = await import("vue");
   return {
     default: defineComponent({
@@ -62,7 +61,7 @@ vi.mock("primevue/button", async () => {
   };
 });
 
-vi.mock("primevue/dialog", async () => {
+vi.mock("@/components/ui/Dialog.vue", async () => {
   const { defineComponent, h } = await import("vue");
   return {
     default: defineComponent({
@@ -91,8 +90,8 @@ vi.mock("primevue/dialog", async () => {
 });
 
 // Use the real InputText to verify UID binding and native validation attributes.
-vi.mock("primevue/message", () => ({ default: testState.emptyComponent }));
-vi.mock("primevue/progressspinner", () => ({ default: testState.emptyComponent }));
+vi.mock("@/components/ui/Alert.vue", () => ({ default: testState.emptyComponent }));
+vi.mock("@/components/ui/Spinner.vue", () => ({ default: testState.emptyComponent }));
 vi.mock("../components/ui/EmptyState.vue", () => ({ default: testState.emptyComponent }));
 vi.mock("../components/ui/PageHeader.vue", () => ({ default: testState.emptyComponent }));
 vi.mock("../components/ui/StatusPill.vue", () => ({ default: testState.emptyComponent }));
@@ -115,7 +114,6 @@ describe("DashboardHomeView credential dialog wiring", () => {
   it("clears add and edit credentials on Cancel, X, and Escape dismissal", async () => {
     const host = document.createElement("div");
     const app = createApp(DashboardHomeView);
-    app.use(PrimeVue);
     app.component("RouterLink", testState.emptyComponent);
     app.mount(host);
     await flush();

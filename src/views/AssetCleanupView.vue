@@ -1,13 +1,12 @@
 <script setup>
 import { computed, onMounted, onUnmounted, ref } from "vue";
 import { onBeforeRouteLeave } from "vue-router";
-import Button from "primevue/button";
-import Checkbox from "primevue/checkbox";
-import Dialog from "primevue/dialog";
-import InputText from "primevue/inputtext";
-import Message from "primevue/message";
-import DataTable from "primevue/datatable";
-import Column from "primevue/column";
+import Button from "@/components/ui/Button.vue";
+import Checkbox from "@/components/ui/Checkbox.vue";
+import Dialog from "@/components/ui/Dialog.vue";
+import InputText from "@/components/ui/InputText.vue";
+import Alert from "@/components/ui/Alert.vue";
+import DataTable from "@/components/ui/DataTable.vue";
 import AdminPageShell from "../components/ui/AdminPageShell.vue";
 import SurfaceCard from "../components/ui/SurfaceCard.vue";
 import StatusPill from "../components/ui/StatusPill.vue";
@@ -55,14 +54,14 @@ onUnmounted(() => globalThis.removeEventListener("beforeunload", preventUnload))
     eyebrow="Administration / Storage"
     title="Asset cleanup"
     description="Preview, back up, and delete asset objects by literal prefix."
-    icon="pi pi-trash"
+    icon="trash"
   >
     <div class="cleanup-workspace">
-      <Message severity="warn" :closable="false">
+      <Alert severity="warn">
         Asset bucket only; attachments and user uploads are excluded. Execution backs up each match
         before conditional deletion. Backup lifecycle rules expire versions after seven days;
         physical removal is asynchronous. There is no automatic rollback.
-      </Message>
+      </Alert>
       <SurfaceCard>
         <form class="cleanup-form" @submit.prevent="preview">
           <label for="cleanup-prefix">Full object-key prefix</label>
@@ -86,14 +85,14 @@ onUnmounted(() => globalThis.removeEventListener("beforeunload", preventUnload))
             <Button
               type="submit"
               label="Preview matches"
-              icon="pi pi-search"
+              icon="search"
               :disabled="pending || !!validation"
               :loading="pending && !executing"
             />
             <Button
               type="button"
               label="Back up and delete…"
-              icon="pi pi-trash"
+              icon="trash"
               severity="danger"
               :disabled="!canExecute"
               @click="openConfirmation"
@@ -101,19 +100,17 @@ onUnmounted(() => globalThis.removeEventListener("beforeunload", preventUnload))
           </div>
         </form>
       </SurfaceCard>
-      <Message v-if="pending" severity="info" :closable="false" role="status">
+      <Alert v-if="pending" severity="info" role="status">
         {{ executing ? "Backing up and deleting current matches…" : "Listing matching assets…" }}
         This synchronous request has no progress endpoint. Keep this page open. Leaving or losing
         the connection does not cancel server processing; never automatically retry execution.
-      </Message>
-      <Message v-if="error" severity="error" :closable="false" role="alert">{{ error }}</Message>
+      </Alert>
+      <Alert v-if="error" severity="error" role="alert">{{ error }}</Alert>
       <SurfaceCard v-if="result" aria-labelledby="cleanup-results-title">
         <h2 id="cleanup-results-title">
           {{ result.dryRun ? "Preview results" : "Execution results" }}
         </h2>
-        <p>
-          Prefix: <code class="literal">{{ result.prefix }}</code>
-        </p>
+        <p>Prefix: <code class="literal">{{ result.prefix }}</code></p>
         <div class="summary" aria-live="polite">
           <StatusPill>{{ result.matchedCount }} matched</StatusPill>
           <StatusPill tone="success">{{ result.deletedCount }} deleted</StatusPill>
@@ -121,10 +118,10 @@ onUnmounted(() => globalThis.removeEventListener("beforeunload", preventUnload))
             >{{ result.failedCount }} failed</StatusPill
           >
         </div>
-        <Message v-if="result.failedCount" severity="warn" :closable="false">
+        <Alert v-if="result.failedCount" severity="warn">
           Execution completed with failures. Inspect each outcome below; HTTP success does not mean
           every object was deleted. Preview again before any further execution.
-        </Message>
+        </Alert>
         <p v-if="!result.matchedCount">No matching assets. No source objects were changed.</p>
         <p v-if="result.dryRun && result.matchedCount">
           Preview only: no storage changes. Execution re-lists current objects, so matches may
@@ -134,42 +131,35 @@ onUnmounted(() => globalThis.removeEventListener("beforeunload", preventUnload))
           Backup storage location (not a download link): <code>{{ result.backupLocation }}</code>
         </p>
         <DataTable
+          :columns="[
+            { key: 'key', header: 'Object key' },
+            { key: 'status', header: 'Outcome' },
+            { key: 'backup', header: 'Backup / error' },
+          ]"
           v-if="result.keys.length"
           :value="result.keys"
-          paginator
           :rows="25"
           :rowsPerPageOptions="[25, 50, 100]"
           dataKey="key"
           tableStyle="table-layout: fixed; width: 100%"
         >
-          <Column field="key" header="Object key"
-            ><template #body="{ data }"
-              ><code>{{ data.key }}</code></template
-            ></Column
-          >
-          <Column field="status" header="Outcome"
-            ><template #body="{ data }">
-              <StatusPill
-                :tone="
-                  data.status === 'failed'
-                    ? 'danger'
-                    : data.status === 'deleted'
-                      ? 'success'
-                      : 'neutral'
-                "
-                >{{ data.status }}</StatusPill
-              >
-            </template></Column
-          >
-          <Column header="Backup / error"
-            ><template #body="{ data }">
-              <code v-if="data.backupKey">{{ data.backupKey }}</code>
-              <p v-if="data.errorCode">
-                <strong>{{ data.errorCode }}</strong
-                >: {{ data.error }}
-              </p>
-            </template></Column
-          >
+          <template #key="{ data }"><code>{{ data.key }}</code></template>
+          <template #status="{ data }">
+            <StatusPill
+              :tone="
+                data.status === 'failed'
+                  ? 'danger'
+                  : data.status === 'deleted'
+                    ? 'success'
+                    : 'neutral'
+              "
+              >{{ data.status }}</StatusPill
+            >
+          </template>
+          <template #backup="{ data }">
+            <code v-if="data.backupKey">{{ data.backupKey }}</code>
+            <p v-if="data.errorCode"><strong>{{ data.errorCode }}</strong>: {{ data.error }}</p>
+          </template>
         </DataTable>
         <p v-if="!result.dryRun">
           A backup key on a failed outcome does not guarantee backup verification.
@@ -184,9 +174,8 @@ onUnmounted(() => globalThis.removeEventListener("beforeunload", preventUnload))
     >
       <div class="cleanup-form">
         <p>
-          Delete current asset keys starting with <code class="literal">{{ prefix }}</code
-          >? The preview found {{ result?.matchedCount }} matches; execution may find a different
-          set.
+          Delete current asset keys starting with <code class="literal">{{ prefix }}</code>? The
+          preview found {{ result?.matchedCount }} matches; execution may find a different set.
         </p>
         <p>
           There is no rollback or cancellation. A lost connection may leave some assets deleted.

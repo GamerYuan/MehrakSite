@@ -3,7 +3,7 @@
 ## Stack
 - Vue 3 (Composition API, `<script setup>`, **plain JS** — no TypeScript)
 - Vite 7, Tailwind CSS v4 (via `@tailwindcss/vite` plugin, not PostCSS)
-- PrimeVue v4 with `@primeuix/themes` Aura preset
+- shadcn-vue components with Reka UI and Lucide icons
 - vue-router with hash-smooth scroll behavior
 - Deployed to Cloudflare Pages via Wrangler
 
@@ -56,14 +56,14 @@
   derived counterpart.
 - Light/dark via `useTheme()` composable; toggles `.dark` class on `<html>`
 - CSS custom properties in `src/style.css` define semantic tokens for both themes
-- PrimeVue dark mode tied to `.dark` selector
+- shadcn-vue semantic tokens follow the `.dark` selector
 
 ## Styling
 - Tailwind CSS v4 via Vite plugin (no `tailwind.config.js` needed)
 - Custom dark variant: `@custom-variant dark (&:is(.dark *));` in `src/style.css`
 - CSS custom properties (`--bg-page`, `--text-primary`, etc.) for themed values
 - Typography uses Space Grotesk for display, Inter for body, and JetBrains Mono for
-  technical labels; all three are loaded in `index.html`.
+  technical labels; all three are bundled locally via Fontsource in `src/main.js`.
 - Shared UI primitives live in `src/components/ui/`: `PageHeader`, `SurfaceCard`,
   `EmptyState`, `StatusPill`, `SectionRule`, `FileUploadField`, and `LegalLayout`.
 - Game colors have one source of truth in `src/configs/gameConfigs.js` and are exposed

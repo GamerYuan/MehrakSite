@@ -1,11 +1,12 @@
 <script setup>
+import AppIcon from "@/components/ui/AppIcon.vue";
 import { computed, onUnmounted, ref, watch } from "vue";
-import Button from "primevue/button";
-import Checkbox from "primevue/checkbox";
-import Dialog from "primevue/dialog";
-import InputText from "primevue/inputtext";
-import Select from "primevue/select";
-import { useConfirm } from "primevue/useconfirm";
+import Button from "@/components/ui/Button.vue";
+import Checkbox from "@/components/ui/Checkbox.vue";
+import Dialog from "@/components/ui/Dialog.vue";
+import InputText from "@/components/ui/InputText.vue";
+import Select from "@/components/ui/Select.vue";
+import { useConfirm } from "@/components/ui/useConfirm";
 import UserPortraitUploadModal from "./UserPortraitUploadModal.vue";
 import { previewConfigs } from "../../configs/gamePreviews/index.js";
 import { resolveCanvasColor } from "../../configs/gamePreviews/color.js";
@@ -666,7 +667,7 @@ const onDeleteUserPortrait = () => {
   confirm.require({
     message: "Delete this portrait? This cannot be undone.",
     header: "Delete Portrait",
-    icon: "pi pi-exclamation-triangle",
+    icon: "exclamation-triangle",
     rejectProps: { label: "Cancel", severity: "secondary", outlined: true },
     acceptProps: { label: "Delete", severity: "danger" },
     accept: () => deleteUserPortrait(portraitId),
@@ -694,7 +695,7 @@ onUnmounted(() => {
         role="status"
         aria-live="polite"
       >
-        <i class="pi pi-spin pi-spinner" aria-hidden="true"></i>
+        <AppIcon name="spinner" class="animate-spin" aria-hidden="true" />
         <span>Loading portraits for {{ gv.portraitConfigCharacter }}...</span>
       </div>
       <div class="flex flex-col lg:flex-row gap-6">
@@ -753,7 +754,7 @@ onUnmounted(() => {
                 />
                 <Button
                   type="button"
-                  icon="pi pi-trash"
+                  icon="trash"
                   severity="danger"
                   outlined
                   class="shrink-0"
@@ -764,7 +765,7 @@ onUnmounted(() => {
                 <Button
                   v-if="isPortraitActive"
                   type="button"
-                  icon="pi pi-minus-circle"
+                  icon="minus-circle"
                   severity="warn"
                   outlined
                   class="shrink-0"
@@ -776,7 +777,7 @@ onUnmounted(() => {
                 <Button
                   v-else
                   type="button"
-                  icon="pi pi-check"
+                  icon="check"
                   severity="success"
                   outlined
                   class="shrink-0"
@@ -790,7 +791,7 @@ onUnmounted(() => {
                 <Button
                   type="button"
                   label="Add Image"
-                  icon="pi pi-plus"
+                  icon="plus"
                   size="small"
                   :disabled="gv.userPortraitsLoading || remainingSlots <= 0"
                   @click="showUploadModal = true"
@@ -845,7 +846,7 @@ onUnmounted(() => {
               v-if="isFetching"
               class="absolute inset-0 z-10 flex items-center justify-center rounded-(--radius-lg) bg-(--bg-overlay)"
             >
-              <i class="pi pi-spin pi-spinner text-xl"></i>
+              <AppIcon name="spinner" class="animate-spin text-xl" />
             </div>
             <canvas
               ref="canvasRef"
@@ -865,7 +866,7 @@ onUnmounted(() => {
           <div class="zoom-controls" aria-label="Portrait zoom controls">
             <Button
               type="button"
-              icon="pi pi-minus"
+              icon="minus"
               severity="secondary"
               outlined
               aria-label="Zoom out"
@@ -875,7 +876,7 @@ onUnmounted(() => {
             <span class="zoom-value" aria-live="polite">{{ Math.round(zoomLevel * 100) }}%</span>
             <Button
               type="button"
-              icon="pi pi-plus"
+              icon="plus"
               severity="secondary"
               outlined
               aria-label="Zoom in"
@@ -885,7 +886,7 @@ onUnmounted(() => {
             <Button
               type="button"
               label="Reset"
-              icon="pi pi-refresh"
+              icon="refresh"
               severity="secondary"
               outlined
               :disabled="gv.userPortraitsLoading"
@@ -911,7 +912,7 @@ onUnmounted(() => {
 </template>
 
 <style scoped>
-:deep(.portrait-config-dialog .p-dialog-content) {
+:deep(.portrait-config-dialog [data-slot="dialog-body"]) {
   max-height: calc(70vh - 4rem);
   overflow-y: auto;
 }
@@ -922,7 +923,7 @@ onUnmounted(() => {
   border-radius: var(--radius-xl);
 }
 
-:deep(.portrait-config-dialog .p-dialog-header) {
+:deep(.portrait-config-dialog [data-slot="dialog-header"]) {
   border-bottom: 1px solid var(--border-primary);
 }
 
@@ -944,13 +945,13 @@ onUnmounted(() => {
   text-align: center;
 }
 @media (max-width: 768px) {
-  :deep(.portrait-config-dialog .p-dialog) {
+  :deep(.portrait-config-dialog [data-slot="dialog-content"]) {
     width: calc(100vw - 1rem) !important;
     max-height: 95vh;
     margin: 0.5rem;
   }
 
-  :deep(.portrait-config-dialog .p-dialog-content) {
+  :deep(.portrait-config-dialog [data-slot="dialog-body"]) {
     max-height: calc(95vh - 4rem);
     overflow-y: auto;
   }

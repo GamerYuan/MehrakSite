@@ -21,16 +21,15 @@ vi.mock("../composables/useApi", () => ({
   }),
 }));
 
-vi.mock("primevue/useconfirm", () => ({
+vi.mock("@/components/ui/useConfirm", () => ({
   useConfirm: () => ({ require: testState.confirm }),
 }));
 
-vi.mock("primevue/button", () => ({ default: testState.emptyComponent }));
-vi.mock("primevue/checkbox", () => ({ default: testState.emptyComponent }));
-vi.mock("primevue/column", () => ({ default: testState.emptyComponent }));
-vi.mock("primevue/datatable", () => ({ default: testState.emptyComponent }));
-vi.mock("primevue/dialog", () => ({ default: testState.emptyComponent }));
-vi.mock("primevue/inputtext", () => ({ default: testState.emptyComponent }));
+vi.mock("@/components/ui/Button.vue", () => ({ default: testState.emptyComponent }));
+vi.mock("@/components/ui/Checkbox.vue", () => ({ default: testState.emptyComponent }));
+vi.mock("@/components/ui/DataTable.vue", () => ({ default: testState.emptyComponent }));
+vi.mock("@/components/ui/Dialog.vue", () => ({ default: testState.emptyComponent }));
+vi.mock("@/components/ui/InputText.vue", () => ({ default: testState.emptyComponent }));
 vi.mock("../components/ui/AdminActions.vue", () => ({ default: testState.emptyComponent }));
 vi.mock("../components/ui/AdminCollectionState.vue", () => ({ default: testState.emptyComponent }));
 vi.mock("../components/ui/EmptyState.vue", () => ({ default: testState.emptyComponent }));

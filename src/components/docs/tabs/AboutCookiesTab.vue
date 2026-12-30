@@ -1,10 +1,10 @@
 <script setup>
-import Accordion from "primevue/accordion";
-import AccordionContent from "primevue/accordioncontent";
-import AccordionHeader from "primevue/accordionheader";
-import AccordionPanel from "primevue/accordionpanel";
-import Column from "primevue/column";
-import DataTable from "primevue/datatable";
+import AppIcon from "@/components/ui/AppIcon.vue";
+import Accordion from "@/components/ui/Accordion.vue";
+import AccordionContent from "@/components/ui/AccordionContent.vue";
+import AccordionHeader from "@/components/ui/AccordionHeader.vue";
+import AccordionPanel from "@/components/ui/AccordionPanel.vue";
+import DataTable from "@/components/ui/DataTable.vue";
 import PageHeader from "../../ui/PageHeader.vue";
 import SurfaceCard from "../../ui/SurfaceCard.vue";
 
@@ -43,7 +43,7 @@ const faqItems = [
   <div class="cookies">
     <PageHeader
       as="h3"
-      icon="pi pi-shield"
+      icon="shield"
       title="HoYoLAB Cookies"
       subtitle="What Mehrak can access, how credentials are protected, and how to revoke them."
     />
@@ -97,14 +97,18 @@ const faqItems = [
         you can and cannot do with said HoYoLAB Cookies:
       </p>
 
-      <DataTable :value="cookieActions" class="cookies-table">
-        <Column field="action" header="Actions"></Column>
-        <Column field="canDo" header="" style="width: 4rem">
-          <template #body="{ data }">
-            <span v-if="data.canDo" class="icon-ok"><i class="pi pi-check-circle"></i></span>
-            <span v-else class="icon-no"><i class="pi pi-times-circle"></i></span>
-          </template>
-        </Column>
+      <DataTable
+        :columns="[
+          { key: 'action', header: 'Actions' },
+          { key: 'canDo', width: '4rem' },
+        ]"
+        :value="cookieActions"
+        class="cookies-table"
+      >
+        <template #canDo="{ data }">
+          <span v-if="data.canDo" class="icon-ok"><AppIcon name="check-circle" /></span>
+          <span v-else class="icon-no"><AppIcon name="times-circle" /></span>
+        </template>
       </DataTable>
 
       <p class="cookies-text">
@@ -167,8 +171,8 @@ const faqItems = [
 
     <SurfaceCard>
       <h4 class="cookies-card-title">Other Facts about HoYoLAB Cookies</h4>
-      <Accordion value="" multiple expandIcon="pi pi-chevron-down" collapseIcon="pi pi-chevron-up">
-        <AccordionPanel v-for="(item, index) in faqItems" :key="index" :value="index">
+      <Accordion type="multiple">
+        <AccordionPanel v-for="(item, index) in faqItems" :key="index" :value="String(index)">
           <AccordionHeader>{{ item.question }}</AccordionHeader>
           <AccordionContent>
             <p class="cookies-answer">{{ item.answer }}</p>
@@ -240,7 +244,7 @@ const faqItems = [
   margin: 1rem 0;
 }
 
-.cookies-table :deep(.p-datatable-thead > tr > th) {
+.cookies-table :deep(thead > tr > th) {
   background: var(--bg-surface);
   color: var(--text-secondary);
   font-weight: 600;
@@ -248,22 +252,22 @@ const faqItems = [
   border-bottom: 1px solid var(--border-primary);
 }
 
-.cookies-table :deep(.p-datatable-tbody > tr) {
+.cookies-table :deep(tbody > tr) {
   background: transparent;
   transition: background 0.1s ease;
 }
 
-.cookies-table :deep(.p-datatable-tbody > tr:hover) {
+.cookies-table :deep(tbody > tr:hover) {
   background: var(--bg-surface);
 }
 
-.cookies-table :deep(.p-datatable-tbody > tr > td) {
+.cookies-table :deep(tbody > tr > td) {
   border-bottom: 1px solid var(--border-primary);
   color: var(--text-secondary);
   font-size: 0.8125rem;
 }
 
-.cookies-table :deep(.p-datatable-tbody > tr:last-child > td) {
+.cookies-table :deep(tbody > tr:last-child > td) {
   border-bottom: none;
 }
 

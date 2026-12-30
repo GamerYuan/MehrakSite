@@ -1,7 +1,7 @@
 <script setup>
 import { RouterView } from "vue-router";
-import Toast from "primevue/toast";
-import ConfirmDialog from "primevue/confirmdialog";
+import Toast from "@/components/ui/Toast.vue";
+import ConfirmDialog from "@/components/ui/ConfirmDialog.vue";
 import LogoutStatus from "./components/LogoutStatus.vue";
 import { useTheme } from "./composables/useTheme";
 

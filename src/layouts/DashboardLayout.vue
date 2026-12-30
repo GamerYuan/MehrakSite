@@ -1,4 +1,5 @@
 <script setup>
+import AppIcon from "@/components/ui/AppIcon.vue";
 import { nextTick, onMounted, onUnmounted, ref, watch } from "vue";
 import { useRoute } from "vue-router";
 import Sidebar from "../components/Sidebar.vue";
@@ -73,7 +74,7 @@ onUnmounted(() => document.removeEventListener("keydown", handleKeydown));
         :aria-expanded="sidebarOpen"
         @click="toggleSidebar"
       >
-        <i class="pi pi-bars" aria-hidden="true"></i>
+        <AppIcon name="bars" aria-hidden="true" />
       </button>
       <a href="/" class="mobile-brand" aria-label="MehrakBot home">
         <img src="/logo.webp" alt="" />
@@ -90,19 +91,13 @@ onUnmounted(() => document.removeEventListener("keydown", handleKeydown));
       @update:collapsed="sidebarCollapsed = $event"
       @close="nextTick(() => menuButton.value?.focus())"
     />
-    <main
-      id="dashboard-main"
-      ref="main"
-      class="dashboard-content"
-      :style="{ marginLeft: sidebarCollapsed ? '4.5rem' : '17.5rem' }"
-      tabindex="-1"
-    >
+    <main id="dashboard-main" ref="main" class="dashboard-content" tabindex="-1">
       <router-view :userInfo="user" :key="$route.path" />
     </main>
   </div>
 
   <div v-else class="dashboard-state" role="status" aria-live="polite">
-    <i v-if="loading" class="pi pi-spin pi-spinner" aria-hidden="true"></i>
+    <AppIcon v-if="loading" name="spinner" class="animate-spin" aria-hidden="true" />
     <span>{{ loading ? "Loading dashboard..." : "Redirecting to login..." }}</span>
   </div>
 </template>

@@ -1,4 +1,5 @@
 <script setup>
+import AppIcon from "@/components/ui/AppIcon.vue";
 defineProps({
   as: { type: String, default: "h2" },
   eyebrow: String,
@@ -11,7 +12,7 @@ defineProps({
 <template>
   <header class="page-header">
     <div v-if="icon" class="page-header-icon" aria-hidden="true">
-      <i :class="icon"></i>
+      <AppIcon :name="icon" />
     </div>
     <div class="page-header-copy">
       <p v-if="eyebrow" class="page-header-eyebrow">{{ eyebrow }}</p>

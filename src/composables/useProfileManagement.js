@@ -1,6 +1,6 @@
 import { ref } from "vue";
 import { useApi } from "./useApi";
-import { useConfirm } from "primevue/useconfirm";
+import { useConfirm } from "@/components/ui/useConfirm";
 
 const emptyAddForm = () => ({ ltUid: "", lToken: "", passphrase: "" });
 const emptyEditForm = () => ({ lToken: "", passphrase: "" });
@@ -169,7 +169,7 @@ export function useProfileManagement() {
     confirm.require({
       message: `Are you sure you want to delete Profile ${profile.profileId}?`,
       header: "Confirm Delete",
-      icon: "pi pi-exclamation-triangle",
+      icon: "exclamation-triangle",
       rejectProps: {
         label: "Cancel",
         severity: "secondary",
@@ -208,7 +208,7 @@ export function useProfileManagement() {
     confirm.require({
       message: "Are you sure you want to delete all profiles? This action cannot be undone.",
       header: "Delete All Profiles",
-      icon: "pi pi-exclamation-triangle",
+      icon: "exclamation-triangle",
       rejectProps: {
         label: "Cancel",
         severity: "secondary",

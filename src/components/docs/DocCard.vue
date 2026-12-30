@@ -1,4 +1,5 @@
 <script setup>
+import AppIcon from "@/components/ui/AppIcon.vue";
 import GameTag from "./GameTag.vue";
 import SurfaceCard from "../ui/SurfaceCard.vue";
 
@@ -21,7 +22,7 @@ const emit = defineEmits(["click"]);
     <span class="doc-card__header">
       <GameTag :game="doc.game" size="small" />
       <span class="doc-card__open" aria-hidden="true">
-        <i class="pi pi-arrow-up-right"></i>
+        <AppIcon name="arrow-up-right" />
       </span>
     </span>
 

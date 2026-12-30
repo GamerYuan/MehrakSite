@@ -1,15 +1,15 @@
 <script setup>
 import { computed, onMounted, ref } from "vue";
-import Button from "primevue/button";
-import Dialog from "primevue/dialog";
-import InputNumber from "primevue/inputnumber";
-import InputText from "primevue/inputtext";
-import Message from "primevue/message";
-import ProgressSpinner from "primevue/progressspinner";
-import Select from "primevue/select";
-import Textarea from "primevue/textarea";
-import { useConfirm } from "primevue/useconfirm";
-import { useToast } from "primevue/usetoast";
+import Button from "@/components/ui/Button.vue";
+import Dialog from "@/components/ui/Dialog.vue";
+import InputNumber from "@/components/ui/InputNumber.vue";
+import InputText from "@/components/ui/InputText.vue";
+import Alert from "@/components/ui/Alert.vue";
+import Spinner from "@/components/ui/Spinner.vue";
+import Select from "@/components/ui/Select.vue";
+import Textarea from "@/components/ui/Textarea.vue";
+import { useConfirm } from "@/components/ui/useConfirm";
+import { useToast } from "@/components/ui/useToast";
 import AdminActions from "../components/ui/AdminActions.vue";
 import AdminCollectionState from "../components/ui/AdminCollectionState.vue";
 import AdminPageShell from "../components/ui/AdminPageShell.vue";
@@ -117,7 +117,7 @@ const confirmDelete = (release) =>
   confirm.require({
     message: `Are you sure you want to delete version ${release.version}?`,
     header: "Confirm Delete",
-    icon: "pi pi-exclamation-triangle",
+    icon: "exclamation-triangle",
     rejectProps: { label: "Cancel", severity: "secondary", outlined: true },
     acceptProps: { label: "Delete", severity: "danger" },
     accept: async () => {
@@ -132,10 +132,10 @@ onMounted(loadReleases);
     eyebrow="Administration / Releases"
     title="Release notes"
     description="Publish the version history shown in public documentation."
-    icon="pi pi-megaphone"
+    icon="megaphone"
   >
     <template #actions>
-      <Button icon="pi pi-plus" label="Add version" @click="openAddModal" />
+      <Button icon="plus" label="Add version" @click="openAddModal" />
     </template>
     <AdminCollectionState
       :loading="loading"
@@ -147,7 +147,7 @@ onMounted(loadReleases);
       @retry="loadReleases"
     >
       <template #empty-actions>
-        <Button label="Add first version" icon="pi pi-plus" text @click="openAddModal" />
+        <Button label="Add first version" icon="plus" text @click="openAddModal" />
       </template>
 
       <div class="release-workspace">
@@ -177,7 +177,7 @@ onMounted(loadReleases);
               </div>
               <AdminActions :pending="saving" label="Release actions">
                 <Button
-                  icon="pi pi-pencil"
+                  icon="pencil"
                   severity="secondary"
                   text
                   rounded
@@ -187,7 +187,7 @@ onMounted(loadReleases);
                 />
                 <template #destructive>
                   <Button
-                    icon="pi pi-trash"
+                    icon="trash"
                     severity="danger"
                     text
                     rounded
@@ -253,7 +253,7 @@ onMounted(loadReleases);
                 fluid
               /><Button
                 type="button"
-                icon="pi pi-trash"
+                icon="trash"
                 severity="danger"
                 text
                 rounded
@@ -277,7 +277,7 @@ onMounted(loadReleases);
                   fluid
                 /><Button
                   type="button"
-                  icon="pi pi-times"
+                  icon="times"
                   severity="danger"
                   text
                   rounded
@@ -287,7 +287,7 @@ onMounted(loadReleases);
               </div>
               <Button
                 type="button"
-                icon="pi pi-plus"
+                icon="plus"
                 label="Add note"
                 text
                 size="small"
@@ -298,7 +298,7 @@ onMounted(loadReleases);
         </div>
         <Button
           type="button"
-          icon="pi pi-plus"
+          icon="plus"
           label="Add section"
           text
           class="add-section"
@@ -500,7 +500,7 @@ onMounted(loadReleases);
   border-top: 1px solid var(--border-primary);
 }
 @media (max-width: 760px) {
-  .management-header :deep(.page-header-actions .p-button) {
+  .management-header :deep(.page-header-actions [data-slot="button"]) {
     width: 100%;
   }
   .release-workspace {
@@ -516,7 +516,7 @@ onMounted(loadReleases);
   .note-editor {
     grid-template-columns: 1fr;
   }
-  .note-editor :deep(.p-button) {
+  .note-editor :deep([data-slot="button"]) {
     justify-self: end;
   }
   .note-section li {

@@ -1,8 +1,9 @@
 <script setup>
-import Button from "primevue/button";
-import Dialog from "primevue/dialog";
-import InputNumber from "primevue/inputnumber";
-import InputText from "primevue/inputtext";
+import AppIcon from "@/components/ui/AppIcon.vue";
+import Button from "@/components/ui/Button.vue";
+import Dialog from "@/components/ui/Dialog.vue";
+import InputNumber from "@/components/ui/InputNumber.vue";
+import InputText from "@/components/ui/InputText.vue";
 import { useGameViewInject } from "../../composables/game/injectKey";
 
 const gv = useGameViewInject();
@@ -20,7 +21,7 @@ const gv = useGameViewInject();
         v-if="gv.editStatFetching"
         class="absolute inset-0 z-10 flex items-center justify-center rounded-(--radius-lg) bg-(--bg-overlay)"
       >
-        <i class="pi pi-spin pi-spinner text-xl"></i>
+        <AppIcon name="spinner" class="animate-spin text-xl" />
       </div>
       <form @submit.prevent="gv.handleStatSubmit()">
         <div class="flex flex-col gap-4">
@@ -41,7 +42,7 @@ const gv = useGameViewInject();
               />
               <Button
                 type="button"
-                icon="pi pi-trash"
+                icon="trash"
                 severity="danger"
                 text
                 @click="gv.editStatBase = null"
@@ -62,7 +63,7 @@ const gv = useGameViewInject();
               />
               <Button
                 type="button"
-                icon="pi pi-trash"
+                icon="trash"
                 severity="danger"
                 text
                 @click="gv.editStatMax = null"

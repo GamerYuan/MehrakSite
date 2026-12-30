@@ -1,4 +1,5 @@
 <script setup>
+import AppIcon from "@/components/ui/AppIcon.vue";
 import PageHeader from "../../ui/PageHeader.vue";
 import SurfaceCard from "../../ui/SurfaceCard.vue";
 </script>
@@ -7,7 +8,7 @@ import SurfaceCard from "../../ui/SurfaceCard.vue";
   <div class="about">
     <PageHeader
       as="h3"
-      icon="pi pi-heart"
+      icon="heart"
       title="About Mehrak"
       subtitle="One command center for your HoYoverse games."
     />
@@ -24,7 +25,7 @@ import SurfaceCard from "../../ui/SurfaceCard.vue";
 
       <div class="feature-grid">
         <div class="feature">
-          <div class="feature-icon-wrap"><i class="pi pi-user"></i></div>
+          <div class="feature-icon-wrap"><AppIcon name="user" /></div>
           <div>
             <h5 class="feature-title">User-First Approach</h5>
             <p class="feature-desc">
@@ -36,7 +37,7 @@ import SurfaceCard from "../../ui/SurfaceCard.vue";
         </div>
 
         <div class="feature">
-          <div class="feature-icon-wrap"><i class="pi pi-shield"></i></div>
+          <div class="feature-icon-wrap"><AppIcon name="shield" /></div>
           <div>
             <h5 class="feature-title">Security</h5>
             <p class="feature-desc">
@@ -50,7 +51,7 @@ import SurfaceCard from "../../ui/SurfaceCard.vue";
         </div>
 
         <div class="feature">
-          <div class="feature-icon-wrap"><i class="pi pi-dollar"></i></div>
+          <div class="feature-icon-wrap"><AppIcon name="dollar" /></div>
           <div>
             <h5 class="feature-title">Free</h5>
             <p class="feature-desc">
@@ -61,7 +62,7 @@ import SurfaceCard from "../../ui/SurfaceCard.vue";
         </div>
 
         <div class="feature">
-          <div class="feature-icon-wrap"><i class="pi pi-star"></i></div>
+          <div class="feature-icon-wrap"><AppIcon name="star" /></div>
           <div>
             <h5 class="feature-title">Features</h5>
             <p class="feature-desc">
@@ -72,7 +73,7 @@ import SurfaceCard from "../../ui/SurfaceCard.vue";
         </div>
 
         <div class="feature">
-          <div class="feature-icon-wrap"><i class="pi pi-code"></i></div>
+          <div class="feature-icon-wrap"><AppIcon name="code" /></div>
           <div>
             <h5 class="feature-title">Open Source</h5>
             <p class="feature-desc">

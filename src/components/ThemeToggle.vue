@@ -6,17 +6,18 @@
     :aria-label="tooltip"
     @click="toggleTheme"
   >
-    <i :class="icon" aria-hidden="true" />
+    <AppIcon :name="icon" aria-hidden="true" />
   </button>
 </template>
 
 <script setup>
+import AppIcon from "@/components/ui/AppIcon.vue";
 import { computed } from "vue";
 import { useTheme } from "../composables/useTheme";
 
 const { theme, toggleTheme } = useTheme();
 
-const icon = computed(() => (theme.value === "dark" ? "pi pi-moon" : "pi pi-sun"));
+const icon = computed(() => (theme.value === "dark" ? "moon" : "sun"));
 
 const tooltip = computed(() => `Switch to ${theme.value === "dark" ? "light" : "dark"} mode`);
 </script>

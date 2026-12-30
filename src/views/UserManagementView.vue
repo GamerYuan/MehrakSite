@@ -1,12 +1,12 @@
 <script setup>
+import AppIcon from "@/components/ui/AppIcon.vue";
 import { computed, onMounted, ref } from "vue";
-import Button from "primevue/button";
-import Checkbox from "primevue/checkbox";
-import Column from "primevue/column";
-import DataTable from "primevue/datatable";
-import Dialog from "primevue/dialog";
-import InputText from "primevue/inputtext";
-import { useConfirm } from "primevue/useconfirm";
+import Button from "@/components/ui/Button.vue";
+import Checkbox from "@/components/ui/Checkbox.vue";
+import DataTable from "@/components/ui/DataTable.vue";
+import Dialog from "@/components/ui/Dialog.vue";
+import InputText from "@/components/ui/InputText.vue";
+import { useConfirm } from "@/components/ui/useConfirm";
 import AdminActions from "../components/ui/AdminActions.vue";
 import AdminCollectionState from "../components/ui/AdminCollectionState.vue";
 import EmptyState from "../components/ui/EmptyState.vue";
@@ -237,7 +237,7 @@ const confirmDelete = (user) => {
   confirm.require({
     message: `Are you sure you want to delete user ${user.discordUserId}?`,
     header: "Confirm Delete",
-    icon: "pi pi-exclamation-triangle",
+    icon: "exclamation-triangle",
     rejectProps: { label: "Cancel", severity: "secondary", outlined: true },
     acceptProps: { label: "Delete", severity: "danger" },
     accept: () => handleDeleteUser(user),
@@ -253,11 +253,11 @@ onMounted(fetchUsers);
       eyebrow="Administration / Users"
       title="Access management"
       subtitle="Add administrators and assign game write permissions."
-      icon="pi pi-users"
+      icon="users"
       class="management-header"
     >
       <template #actions>
-        <Button label="Add user" icon="pi pi-plus" @click="openAddModal" />
+        <Button label="Add user" icon="plus" @click="openAddModal" />
       </template>
     </PageHeader>
     <AdminCollectionState v-if="errorMsg" :error="errorMsg" @retry="fetchUsers" />
@@ -271,9 +271,10 @@ onMounted(fetchUsers);
       </div>
       <div class="filters-row">
         <label class="search-field"
-          ><span class="sr-only">Search by Discord ID</span
-          ><i class="pi pi-search" aria-hidden="true"></i
-          ><InputText v-model="searchQuery" placeholder="Search Discord ID" fluid
+          ><span class="sr-only">Search by Discord ID</span><AppIcon name="search" /><InputText
+            v-model="searchQuery"
+            placeholder="Search Discord ID"
+            fluid
         /></label>
         <div class="filter-checkboxes" aria-label="Filter by permission">
           <div class="permission-item">
@@ -314,75 +315,71 @@ onMounted(fetchUsers);
         <small>Root accounts are immutable</small>
       </div>
       <DataTable
+        :columns="[
+          { key: 'discordUserId', header: 'Discord ID' },
+          { key: 'role', header: 'Role', width: '9rem' },
+          { key: 'status', header: 'Status', width: '7rem' },
+          { key: 'permissions', header: 'Game permissions' },
+          { key: 'actions', header: 'Actions', width: '7rem' },
+        ]"
         :value="filteredUsers"
         :loading="loading"
-        responsiveLayout="scroll"
         size="small"
         class="management-table"
       >
         <template #empty>
           <EmptyState
             class="table-empty"
-            icon="pi pi-users"
+            icon="users"
             title="No matching users"
             description="Adjust the search or permission filters."
           />
         </template>
-        <Column field="discordUserId" header="Discord ID"
-          ><template #body="{ data }"
-            ><span class="mono-text">{{ data.discordUserId }}</span></template
-          ></Column
+        <template #discordUserId="{ data }"
+          ><span class="mono-text">{{ data.discordUserId }}</span></template
         >
-        <Column header="Role" style="width: 9rem"
-          ><template #body="{ data }"
-            ><StatusPill v-if="data.isRootUser" tone="danger" icon="pi pi-star-fill"
-              >Root user</StatusPill
-            ><StatusPill v-else-if="data.isSuperAdmin" tone="success" icon="pi pi-shield"
-              >Super admin</StatusPill
-            ><StatusPill v-else>User</StatusPill></template
-          ></Column
+        <template #role="{ data }"
+          ><StatusPill v-if="data.isRootUser" tone="danger" icon="star-fill">Root user</StatusPill
+          ><StatusPill v-else-if="data.isSuperAdmin" tone="success" icon="shield"
+            >Super admin</StatusPill
+          ><StatusPill v-else>User</StatusPill></template
         >
-        <Column header="Status" style="width: 7rem"
-          ><template #body="{ data }"
-            ><StatusPill :tone="accountStatusTone(data)">
-              {{ accountStatusLabel(data) }}
-            </StatusPill></template
-          ></Column
+        <template #status="{ data }"
+          ><StatusPill :tone="accountStatusTone(data)">
+            {{ accountStatusLabel(data) }}
+          </StatusPill></template
         >
-        <Column header="Game permissions"
-          ><template #body="{ data }"
-            ><div v-if="data.gameWritePermissions?.length" class="tag-list">
-              <StatusPill
-                v-for="permission in data.gameWritePermissions"
-                :key="permission"
-                tone="info"
-                >{{ formatPermission(permission) }}</StatusPill
-              >
-            </div>
-            <span v-else class="muted-text">No game permissions</span></template
-          ></Column
+        <template #permissions="{ data }"
+          ><div v-if="data.gameWritePermissions?.length" class="tag-list">
+            <StatusPill
+              v-for="permission in data.gameWritePermissions"
+              :key="permission"
+              tone="info"
+              >{{ formatPermission(permission) }}</StatusPill
+            >
+          </div>
+          <span v-else class="muted-text">No game permissions</span></template
         >
-        <Column header="Actions" style="width: 7rem"
-          ><template #body="{ data }"
-            ><div class="row-actions">
-              <Button
-                icon="pi pi-pencil"
-                severity="secondary"
-                text
-                rounded
-                aria-label="Edit user"
-                :disabled="data.isRootUser"
-                @click="openUpdateModal(data)"
-              /><Button
-                icon="pi pi-trash"
-                severity="danger"
-                text
-                rounded
-                aria-label="Delete user"
-                :disabled="data.isRootUser"
-                @click="confirmDelete(data)"
-              /></div></template
-        ></Column>
+        <template #actions="{ data }"
+          ><div class="row-actions">
+            <Button
+              icon="pencil"
+              severity="secondary"
+              text
+              rounded
+              aria-label="Edit user"
+              :disabled="data.isRootUser"
+              @click="openUpdateModal(data)"
+            /><Button
+              icon="trash"
+              severity="danger"
+              text
+              rounded
+              aria-label="Delete user"
+              :disabled="data.isRootUser"
+              @click="confirmDelete(data)"
+            /></div
+        ></template>
       </DataTable>
       <div class="mobile-records" aria-label="User records">
         <article v-for="user in filteredUsers" :key="user.discordUserId" class="mobile-record-card">
@@ -423,7 +420,7 @@ onMounted(fetchUsers);
             <AdminActions :pending="saving" label="User actions">
               <Button
                 label="Edit"
-                icon="pi pi-pencil"
+                icon="pencil"
                 severity="secondary"
                 :disabled="saving || user.isRootUser"
                 @click="openUpdateModal(user)"
@@ -431,7 +428,7 @@ onMounted(fetchUsers);
               <template #destructive>
                 <Button
                   label="Delete"
-                  icon="pi pi-trash"
+                  icon="trash"
                   severity="danger"
                   :disabled="saving || user.isRootUser"
                   @click="confirmDelete(user)"
@@ -594,7 +591,7 @@ onMounted(fetchUsers);
   display: block;
   max-width: 32rem;
 }
-.search-field i {
+.search-field svg {
   position: absolute;
   z-index: 1;
   top: 50%;
@@ -732,7 +729,7 @@ fieldset legend {
   clip: rect(0, 0, 0, 0);
 }
 @media (max-width: 640px) {
-  .management-header :deep(.page-header-actions .p-button) {
+  .management-header :deep(.page-header-actions [data-slot="button"]) {
     width: 100%;
   }
   .permission-grid {

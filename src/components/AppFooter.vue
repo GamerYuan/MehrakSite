@@ -1,4 +1,5 @@
 <script setup>
+import AppIcon from "@/components/ui/AppIcon.vue";
 import { RouterLink } from "vue-router";
 import { discordInviteUrl, githubUrl } from "../configs/publicLinks";
 </script>
@@ -18,10 +19,10 @@ import { discordInviteUrl, githubUrl } from "../configs/publicLinks";
         <strong>Product</strong>
         <RouterLink to="/docs">Documentation</RouterLink>
         <a :href="discordInviteUrl" target="_blank" rel="noopener noreferrer">
-          Invite bot <i class="pi pi-arrow-up-right" aria-hidden="true"></i>
+          Invite bot <AppIcon name="arrow-up-right" aria-hidden="true" />
         </a>
         <a :href="githubUrl" target="_blank" rel="noopener noreferrer">
-          GitHub source <i class="pi pi-arrow-up-right" aria-hidden="true"></i>
+          GitHub source <AppIcon name="arrow-up-right" aria-hidden="true" />
         </a>
       </nav>
 
@@ -105,7 +106,7 @@ import { discordInviteUrl, githubUrl } from "../configs/publicLinks";
   color: var(--accent-strong);
 }
 
-.footer nav i {
+.footer nav svg {
   font-size: var(--text-xs);
 }
 

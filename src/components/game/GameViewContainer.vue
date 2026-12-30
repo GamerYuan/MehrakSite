@@ -1,9 +1,10 @@
 <script setup>
+import AppIcon from "@/components/ui/AppIcon.vue";
 import AuthModal from "./AuthModal.vue";
-import Button from "primevue/button";
-import ProgressSpinner from "primevue/progressspinner";
+import Button from "@/components/ui/Button.vue";
+import Spinner from "@/components/ui/Spinner.vue";
 import CommandCard from "./CommandCard.vue";
-import Image from "primevue/image";
+import Image from "@/components/ui/Image.vue";
 import { computed, defineAsyncComponent } from "vue";
 import { useGameViewInject } from "../../composables/game/injectKey";
 import SurfaceCard from "../ui/SurfaceCard.vue";
@@ -32,7 +33,7 @@ const resultStateInfo = computed(() => {
 
   if (state === "NotUnlocked") {
     return {
-      icon: "pi pi-lock",
+      icon: "lock",
       title: "Not unlocked for this profile",
       detail:
         "Play the required in-game content to unlock this mode, then generate the card again.",
@@ -40,7 +41,7 @@ const resultStateInfo = computed(() => {
   }
 
   return {
-    icon: "pi pi-inbox",
+    icon: "inbox",
     title: "No records found",
     detail: "The command completed, but this profile has no records for this mode yet.",
   };
@@ -68,7 +69,7 @@ const resultStateInfo = computed(() => {
             :class="{ active: gv.activeTab === tab.id }"
             :aria-current="gv.activeTab === tab.id ? 'page' : undefined"
           >
-            <i class="pi pi-bolt" aria-hidden="true"></i>
+            <AppIcon name="bolt" aria-hidden="true" />
             <span>{{ tab.name }}</span>
           </RouterLink>
         </div>
@@ -82,7 +83,7 @@ const resultStateInfo = computed(() => {
             :class="{ active: gv.activeTab === tab.id }"
             :aria-current="gv.activeTab === tab.id ? 'page' : undefined"
           >
-            <i class="pi pi-wrench" aria-hidden="true"></i>
+            <AppIcon name="wrench" aria-hidden="true" />
             <span>{{ tab.name }}</span>
           </RouterLink>
         </div>
@@ -96,7 +97,7 @@ const resultStateInfo = computed(() => {
             :class="{ active: gv.activeTab === tab.id }"
             :aria-current="gv.activeTab === tab.id ? 'page' : undefined"
           >
-            <i class="pi pi-images" aria-hidden="true"></i>
+            <AppIcon name="images" aria-hidden="true" />
             <span>{{ tab.name }}</span>
           </RouterLink>
         </div>
@@ -126,7 +127,7 @@ const resultStateInfo = computed(() => {
                 </div>
                 <Button
                   v-if="gv.resultImages[gv.activeTab]"
-                  icon="pi pi-times"
+                  icon="times"
                   text
                   rounded
                   size="small"
@@ -141,7 +142,7 @@ const resultStateInfo = computed(() => {
                 role="status"
                 aria-live="polite"
               >
-                <ProgressSpinner style="width: 2rem; height: 2rem" strokeWidth="4" />
+                <Spinner style="width: 2rem; height: 2rem" strokeWidth="4" />
                 <strong>Generating card</strong>
                 <span>Keep this page open while MehrakBot prepares the result.</span>
               </div>
@@ -151,7 +152,7 @@ const resultStateInfo = computed(() => {
                 class="preview-state error-state"
                 role="alert"
               >
-                <i class="pi pi-exclamation-circle" aria-hidden="true"></i>
+                <AppIcon name="exclamation-circle" aria-hidden="true" />
                 <strong>Generation failed</strong>
                 <span>{{ gv.error[gv.activeTab] }}</span>
               </div>
@@ -162,7 +163,7 @@ const resultStateInfo = computed(() => {
                 role="status"
                 aria-live="polite"
               >
-                <i :class="resultStateInfo.icon" aria-hidden="true"></i>
+                <AppIcon :name="resultStateInfo.icon" aria-hidden="true" />
                 <strong>{{ resultStateInfo.title }}</strong>
                 <span>{{ resultStateInfo.detail }}</span>
               </div>
@@ -176,7 +177,7 @@ const resultStateInfo = computed(() => {
               />
 
               <div v-else class="preview-state">
-                <i class="pi pi-image" aria-hidden="true"></i>
+                <AppIcon name="image" aria-hidden="true" />
                 <strong>Your card will appear here</strong>
                 <span>Complete the command form, then generate a preview.</span>
               </div>
@@ -311,11 +312,11 @@ const resultStateInfo = computed(() => {
   background: color-mix(in srgb, var(--game-color) 10%, var(--bg-surface));
 }
 
-.management-link i {
+.management-link svg {
   color: var(--brass);
 }
 
-.personal-link i {
+.personal-link svg {
   color: var(--accent);
 }
 
@@ -376,7 +377,7 @@ const resultStateInfo = computed(() => {
   text-align: center;
 }
 
-.preview-state > i {
+.preview-state > svg {
   color: var(--accent);
   font-size: var(--text-3xl);
 }
@@ -387,7 +388,7 @@ const resultStateInfo = computed(() => {
   font-size: var(--text-lg);
 }
 
-.error-state > i,
+.error-state > svg,
 .error-state strong {
   color: var(--danger);
 }

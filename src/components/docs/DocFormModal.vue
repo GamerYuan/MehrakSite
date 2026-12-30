@@ -1,13 +1,13 @@
 <script setup>
 import { computed, ref, watch } from "vue";
-import Button from "primevue/button";
-import Checkbox from "primevue/checkbox";
-import Dialog from "primevue/dialog";
-import Divider from "primevue/divider";
-import InputText from "primevue/inputtext";
-import Select from "primevue/select";
-import Textarea from "primevue/textarea";
-import Message from "primevue/message";
+import Button from "@/components/ui/Button.vue";
+import Checkbox from "@/components/ui/Checkbox.vue";
+import Dialog from "@/components/ui/Dialog.vue";
+import Separator from "@/components/ui/Separator.vue";
+import InputText from "@/components/ui/InputText.vue";
+import Select from "@/components/ui/Select.vue";
+import Textarea from "@/components/ui/Textarea.vue";
+import Alert from "@/components/ui/Alert.vue";
 import { canManageGame, gameOptions } from "../../configs/gameMeta";
 
 const props = defineProps({
@@ -155,9 +155,9 @@ const canEditGame = computed(() => canSubmit.value);
 
         <div class="flex flex-col gap-2">
           <label for="doc-game" class="font-semibold text-[var(--text-primary)]">Game</label>
-          <Message v-if="!authorizedGameOptions.length" severity="warn" :closable="false">
+          <Alert v-if="!authorizedGameOptions.length" severity="warn">
             You do not have permission to manage documentation for any game.
-          </Message>
+          </Alert>
           <Select
             v-else
             inputId="doc-game"
@@ -169,7 +169,7 @@ const canEditGame = computed(() => canSubmit.value);
           />
         </div>
 
-        <Divider />
+        <Separator />
 
         <div class="flex flex-col gap-2">
           <span id="doc-parameters-label" class="font-semibold text-[var(--text-primary)]"
@@ -212,7 +212,7 @@ const canEditGame = computed(() => canSubmit.value);
             </div>
             <Button
               type="button"
-              icon="pi pi-plus"
+              icon="plus"
               size="small"
               @click="addParameter"
               :disabled="!newParam.name.trim()"
@@ -243,7 +243,7 @@ const canEditGame = computed(() => canSubmit.value);
               }}</span>
               <Button
                 type="button"
-                icon="pi pi-times"
+                icon="times"
                 severity="danger"
                 text
                 size="small"
@@ -254,7 +254,7 @@ const canEditGame = computed(() => canSubmit.value);
           </div>
         </div>
 
-        <Divider />
+        <Separator />
 
         <div class="flex flex-col gap-2">
           <label for="doc-example" class="font-semibold text-[var(--text-primary)]">Examples</label>
@@ -268,7 +268,7 @@ const canEditGame = computed(() => canSubmit.value);
             />
             <Button
               type="button"
-              icon="pi pi-plus"
+              icon="plus"
               size="small"
               @click="addExample"
               :disabled="!newExample.trim()"
@@ -284,7 +284,7 @@ const canEditGame = computed(() => canSubmit.value);
               <code class="flex-1 font-mono text-sm text-[var(--accent)]">{{ example }}</code>
               <Button
                 type="button"
-                icon="pi pi-times"
+                icon="times"
                 severity="danger"
                 text
                 size="small"
