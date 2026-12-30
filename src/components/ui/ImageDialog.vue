@@ -1,6 +1,10 @@
 <script setup>
+import { DialogDescription } from "reka-ui";
+import { ref } from "vue";
+import { ZoomIn, ZoomOut } from "lucide-vue-next";
 import Dialog from "@/components/ui/Dialog.vue";
 
+const zoomed = ref(false);
 const props = defineProps({
   visible: Boolean,
   title: { type: String, required: true },
@@ -24,10 +28,28 @@ const emit = defineEmits(["update:visible"]);
     class="image-dialog"
     @update:visible="emit('update:visible', $event)"
   >
-    <img class="image-dialog__image" :src="src" :alt="alt" />
-    <p :id="`${$attrs.id || 'image-dialog'}-description`" class="image-dialog__description">
+    <img
+      class="image-dialog__image"
+      :class="{ 'image-dialog__image--zoomed': zoomed }"
+      :src="src"
+      :alt="alt"
+    />
+    <template #footer>
+      <button
+        type="button"
+        class="inline-flex cursor-pointer items-center gap-2 rounded-md border border-input px-3 text-sm hover:bg-accent"
+        @click="zoomed = !zoomed"
+      >
+        <component :is="zoomed ? ZoomOut : ZoomIn" class="size-4" aria-hidden="true" />
+        {{ zoomed ? "Fit to width" : "Zoom in" }}
+      </button>
+    </template>
+    <DialogDescription
+      :id="`${$attrs.id || 'image-dialog'}-description`"
+      class="image-dialog__description"
+    >
       {{ description }}
-    </p>
+    </DialogDescription>
   </Dialog>
 </template>
 
@@ -39,6 +61,8 @@ const emit = defineEmits(["update:visible"]);
 
 .image-dialog [data-slot="dialog-body"] {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overscroll-behavior: contain;
   min-height: 0;
   gap: var(--space-4);
 }
@@ -46,10 +70,14 @@ const emit = defineEmits(["update:visible"]);
 .image-dialog__image {
   display: block;
   width: 100%;
-  max-height: calc(100svh - 12rem);
+  height: auto;
   border-radius: var(--radius-lg);
   background: var(--bg-surface-sunken);
-  object-fit: contain;
+}
+
+.image-dialog__image--zoomed {
+  width: max(200%, 72rem);
+  max-width: none;
 }
 
 .image-dialog__description {

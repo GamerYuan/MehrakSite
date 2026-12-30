@@ -114,7 +114,7 @@ const docsRoute = homepageDocsRoute;
           <ShowcaseMedia
             :src="showcase.src"
             :srcset="showcase.srcset"
-            sizes="(max-width: 56rem) calc(100vw - 2rem), 54vw"
+            sizes="(max-width: 56rem) calc(100vw - 3rem), min(60vw, 46rem)"
             :width="showcase.width"
             :height="showcase.height"
             :alt="showcase.alt"
@@ -388,9 +388,13 @@ h3 {
 
 .showcase-card {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(16rem, 0.65fr);
+  grid-template-columns: minmax(0, 1.65fr) minmax(16rem, 1fr);
   align-items: center;
   gap: clamp(var(--space-6), 5vw, var(--space-12));
+}
+
+.showcase-card--reverse {
+  grid-template-columns: minmax(16rem, 1fr) minmax(0, 1.65fr);
 }
 
 .showcase-card--reverse > :first-child {

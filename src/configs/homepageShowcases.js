@@ -14,7 +14,7 @@ export const homepageShowcases = [
     width: 3000,
     height: 1200,
     original: "/showcase/builds-2.webp",
-    alt: "Genshin Impact build card showing Nahida's equipment, talents, and combat stats",
+    alt: "Honkai: Star Rail build card showing Sparxie's equipment and combat stats",
   },
   {
     id: "roster-summary",
@@ -41,7 +41,7 @@ export const homepageShowcases = [
     width: 1900,
     height: 2420,
     original: "/showcase/endgame-2.webp",
-    alt: "Generated Spiral Abyss clear record showing teams and chamber results",
+    alt: "Imaginarium Theater record showing teams and results for each act",
   },
 ];
 
