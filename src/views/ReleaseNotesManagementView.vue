@@ -9,7 +9,7 @@ import Spinner from "@/components/ui/Spinner.vue";
 import Select from "@/components/ui/Select.vue";
 import Textarea from "@/components/ui/Textarea.vue";
 import { useConfirm } from "@/components/ui/useConfirm";
-import { useToast } from "@/components/ui/useToast";
+import { toast } from "vue-sonner";
 import AdminActions from "../components/ui/AdminActions.vue";
 import AdminCollectionState from "../components/ui/AdminCollectionState.vue";
 import AdminPageShell from "../components/ui/AdminPageShell.vue";
@@ -19,7 +19,6 @@ import { useReleaseNotes } from "../composables/useReleaseNotes";
 
 const { fetchAll, createVersion, updateVersion, deleteVersion } = useReleaseNotes();
 const confirm = useConfirm();
-const toast = useToast();
 const releases = ref([]);
 const loading = ref(false);
 const saving = ref(false);
@@ -82,7 +81,7 @@ const removeSection = (index) => form.value.sections.splice(index, 1);
 const addNote = (sectionIndex) => form.value.sections[sectionIndex].notes.push(emptyNote());
 const removeNote = (sectionIndex, noteIndex) =>
   form.value.sections[sectionIndex].notes.splice(noteIndex, 1);
-const warn = (detail) => toast.add({ severity: "warn", summary: "Validation", detail, life: 3000 });
+const warn = (detail) => toast.warning("Validation", { description: detail, duration: 3000 });
 const handleSave = async () => {
   if (saving.value) return;
   if (!form.value.version.trim()) return warn("Version is required");

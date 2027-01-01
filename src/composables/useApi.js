@@ -1,4 +1,4 @@
-import { useToast } from "@/components/ui/useToast";
+import { toast } from "vue-sonner";
 
 const MISSING_BACKEND_URL =
   "VITE_APP_BACKEND_URL is not defined. Check your environment variables.";
@@ -55,42 +55,25 @@ const standaloneApiFetchJson = async (path, options = {}) => {
 
 export { standaloneApiFetch, standaloneApiFetchJson, buildError };
 
+const showErrorToast = (message, status) => {
+  toast.error(message, { description: `Code: ${status ?? "N/A"}`, duration: 5000 });
+};
+
+const showWarnToast = (detail, summary = "") => {
+  toast.warning(summary || detail, { description: summary ? detail : undefined, duration: 5000 });
+};
+
+const showSuccessToast = (detail, summary = "") => {
+  toast.success(summary || detail, { description: summary ? detail : undefined, duration: 3000 });
+};
+
+const handleApiError = (err) => {
+  if (err?._redirected) return true;
+  showErrorToast(err.message, err.status);
+  return false;
+};
+
 export function useApi() {
-  const toast = useToast();
-
-  const showErrorToast = (message, status) => {
-    toast.add({
-      severity: "error",
-      summary: "Error",
-      detail: `${message} (Code: ${status ?? "N/A"})`,
-      life: 5000,
-    });
-  };
-
-  const showWarnToast = (detail, summary = "Warning") => {
-    toast.add({
-      severity: "warn",
-      summary,
-      detail,
-      life: 5000,
-    });
-  };
-
-  const showSuccessToast = (detail, summary = "Success") => {
-    toast.add({
-      severity: "success",
-      summary,
-      detail,
-      life: 3000,
-    });
-  };
-
-  const handleApiError = (err) => {
-    if (err?._redirected) return true;
-    showErrorToast(err.message, err.status);
-    return false;
-  };
-
   return {
     showErrorToast,
     showSuccessToast,
