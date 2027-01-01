@@ -1,6 +1,6 @@
 import { computed, ref } from "vue";
 import { useApi } from "../useApi";
-import { useConfirm } from "primevue/useconfirm";
+import { useConfirm } from "@/components/ui/useConfirm";
 
 export function useCodesManagement(config, _activeTab) {
   const { showErrorToast, showSuccessToast, buildError, handleApiError, apiFetch, apiFetchJson } =
@@ -51,7 +51,7 @@ export function useCodesManagement(config, _activeTab) {
     confirm.require({
       message: "Are you sure you want to add these codes?",
       header: "Confirm Add",
-      icon: "pi pi-exclamation-triangle",
+      icon: "exclamation-triangle",
       accept: executeAddCodes,
     });
   };
@@ -89,7 +89,7 @@ export function useCodesManagement(config, _activeTab) {
     confirm.require({
       message: `Are you sure you want to delete ${codesList.length} code(s)?`,
       header: "Confirm Delete",
-      icon: "pi pi-exclamation-triangle",
+      icon: "exclamation-triangle",
       rejectProps: {
         label: "Cancel",
         severity: "secondary",

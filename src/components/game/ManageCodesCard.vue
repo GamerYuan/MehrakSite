@@ -1,9 +1,8 @@
 <script setup>
-import Button from "primevue/button";
-import Card from "primevue/card";
-import Column from "primevue/column";
-import DataTable from "primevue/datatable";
-import InputText from "primevue/inputtext";
+import Button from "@/components/ui/Button.vue";
+import Card from "@/components/ui/Card.vue";
+import DataTable from "@/components/ui/DataTable.vue";
+import InputText from "@/components/ui/InputText.vue";
 import { useGameViewInject } from "../../composables/game/injectKey";
 import AdminCollectionState from "../ui/AdminCollectionState.vue";
 import StatusPill from "../ui/StatusPill.vue";
@@ -35,7 +34,7 @@ const gv = useGameViewInject();
           />
           <Button
             label="Add codes"
-            icon="pi pi-plus"
+            icon="plus"
             @click="gv.confirmAddCodes"
             :loading="gv.codesLoading"
             :disabled="!gv.newCodesInput"
@@ -70,29 +69,28 @@ const gv = useGameViewInject();
           @clear="gv.codesSearchQuery = ''"
         >
           <DataTable
+            :columns="[
+              { key: 'selection', width: '3rem' },
+              { key: 'code', header: 'Code', sortable: true },
+              { key: 'actions', width: '3rem' },
+            ]"
             v-model:selection="gv.selectedCodes"
             :value="gv.filteredCodes"
             dataKey="code"
-            paginator
             :rows="10"
-            responsiveLayout="scroll"
             class="management-table"
           >
-            <Column selectionMode="multiple" headerStyle="width: 3rem"></Column>
-            <Column field="code" header="Code" sortable></Column>
-            <Column style="width: 3rem">
-              <template #body="slotProps">
-                <Button
-                  icon="pi pi-trash"
-                  severity="danger"
-                  text
-                  rounded
-                  aria-label="Delete code"
-                  @click="gv.confirmDeleteCodes([slotProps.data.code])"
-                  :loading="gv.codesLoading"
-                />
-              </template>
-            </Column>
+            <template #actions="slotProps">
+              <Button
+                icon="trash"
+                severity="danger"
+                text
+                rounded
+                aria-label="Delete code"
+                @click="gv.confirmDeleteCodes([slotProps.data.code])"
+                :loading="gv.codesLoading"
+              />
+            </template>
           </DataTable>
         </AdminCollectionState>
       </div>

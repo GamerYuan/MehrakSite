@@ -1,4 +1,5 @@
 <script setup>
+import AppIcon from "@/components/ui/AppIcon.vue";
 import { computed } from "vue";
 import { RouterLink } from "vue-router";
 import {
@@ -41,7 +42,7 @@ const activeJourney = computed(() => journeys[props.journey] || journeys.server)
 <template>
   <div class="getting-started">
     <PageHeader
-      icon="pi pi-compass"
+      icon="compass"
       title="Getting Started"
       subtitle="Choose an installation path, understand the credential handoff, then run your first command."
     />
@@ -58,7 +59,7 @@ const activeJourney = computed(() => journeys[props.journey] || journeys.server)
           :aria-pressed="journey === key"
           @click="emit('update:journey', key)"
         >
-          <i :class="key === 'server' ? 'pi pi-users' : 'pi pi-user'" aria-hidden="true"></i>
+          <AppIcon :name="key === 'server' ? 'users' : 'user'" aria-hidden="true" />
           <span>{{ option.label }}</span>
         </button>
       </div>
@@ -71,7 +72,7 @@ const activeJourney = computed(() => journeys[props.journey] || journeys.server)
       <h2>{{ activeJourney.heading }}</h2>
       <p>{{ activeJourney.summary }}</p>
       <a :href="discordInviteUrl" target="_blank" rel="noopener noreferrer" class="primary-install">
-        {{ activeJourney.action }} <i class="pi pi-arrow-up-right" aria-hidden="true"></i>
+        {{ activeJourney.action }} <AppIcon name="arrow-up-right" aria-hidden="true" />
       </a>
 
       <ol v-if="journey === 'server'" class="journey-steps">
@@ -104,7 +105,7 @@ const activeJourney = computed(() => journeys[props.journey] || journeys.server)
       </ol>
 
       <RouterLink :to="commandReferencePath" class="reference-link">
-        Browse the complete command reference <i class="pi pi-arrow-right" aria-hidden="true"></i>
+        Browse the complete command reference <AppIcon name="arrow-right" aria-hidden="true" />
       </RouterLink>
     </SurfaceCard>
 

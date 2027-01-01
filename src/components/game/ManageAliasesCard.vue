@@ -1,11 +1,10 @@
 <script setup>
-import Button from "primevue/button";
-import Card from "primevue/card";
-import Column from "primevue/column";
-import DataTable from "primevue/datatable";
-import Dialog from "primevue/dialog";
-import InputText from "primevue/inputtext";
-import Tag from "primevue/tag";
+import Button from "@/components/ui/Button.vue";
+import Card from "@/components/ui/Card.vue";
+import DataTable from "@/components/ui/DataTable.vue";
+import Dialog from "@/components/ui/Dialog.vue";
+import InputText from "@/components/ui/InputText.vue";
+import Badge from "@/components/ui/Badge.vue";
 import { useGameViewInject } from "../../composables/game/injectKey";
 import AdminCollectionState from "../ui/AdminCollectionState.vue";
 
@@ -35,7 +34,7 @@ const gv = useGameViewInject();
           />
           <Button
             label="Add alias"
-            icon="pi pi-plus"
+            icon="plus"
             @click="gv.openAddAliasModal"
             :loading="gv.manageLoading"
           />
@@ -51,37 +50,36 @@ const gv = useGameViewInject();
           @clear="gv.aliasSearchQuery = ''"
         >
           <DataTable
+            :columns="[
+              { key: 'name', header: 'Character Name', sortable: true },
+              { key: 'aliases', header: 'Aliases' },
+              { key: 'actions', width: '3rem' },
+            ]"
             :value="gv.filteredAliases"
-            paginator
             :rows="10"
-            responsiveLayout="scroll"
             class="management-table"
           >
-            <Column field="name" header="Character Name" sortable></Column>
-            <Column header="Aliases">
-              <template #body="slotProps">
-                <div class="flex flex-wrap gap-2">
-                  <Tag
-                    v-for="alias in slotProps.data.aliases"
-                    :key="alias"
-                    :value="alias"
-                    severity="info"
-                  />
-                </div>
-              </template>
-            </Column>
-            <Column style="width: 3rem">
-              <template #body="slotProps">
-                <Button
-                  icon="pi pi-pencil"
-                  text
-                  rounded
-                  severity="secondary"
-                  aria-label="Edit aliases"
-                  @click="gv.openEditAliasModal(slotProps.data)"
+            <template #aliases="slotProps">
+              <div class="flex flex-wrap gap-2">
+                <Badge
+                  v-for="alias in slotProps.data.aliases"
+                  :key="alias"
+                  :value="alias"
+                  severity="info"
                 />
-              </template>
-            </Column>
+              </div>
+            </template>
+
+            <template #actions="slotProps">
+              <Button
+                icon="pencil"
+                text
+                rounded
+                severity="secondary"
+                aria-label="Edit aliases"
+                @click="gv.openEditAliasModal(slotProps.data)"
+              />
+            </template>
           </DataTable>
         </AdminCollectionState>
       </div>

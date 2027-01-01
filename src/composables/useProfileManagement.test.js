@@ -14,7 +14,7 @@ vi.mock("./useApi", () => ({
 }));
 
 const requireConfirmation = vi.hoisted(() => vi.fn());
-vi.mock("primevue/useconfirm", () => ({
+vi.mock("@/components/ui/useConfirm", () => ({
   useConfirm: () => ({ require: requireConfirmation }),
 }));
 

@@ -1,8 +1,8 @@
 <script setup>
-import Button from "primevue/button";
-import Dialog from "primevue/dialog";
-import Message from "primevue/message";
-import Password from "primevue/password";
+import Button from "@/components/ui/Button.vue";
+import Dialog from "@/components/ui/Dialog.vue";
+import Alert from "@/components/ui/Alert.vue";
+import Password from "@/components/ui/Password.vue";
 import { useGameViewInject } from "../../composables/game/injectKey";
 
 const gv = useGameViewInject();
@@ -45,7 +45,7 @@ const handleHide = () => {
           />
         </div>
 
-        <Message v-if="gv.authError" severity="error">{{ gv.authError }}</Message>
+        <Alert v-if="gv.authError" severity="error">{{ gv.authError }}</Alert>
 
         <div class="flex justify-end gap-2">
           <Button

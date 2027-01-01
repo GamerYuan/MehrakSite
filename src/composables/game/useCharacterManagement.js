@@ -1,6 +1,6 @@
 import { computed, ref } from "vue";
 import { useApi } from "../useApi";
-import { useConfirm } from "primevue/useconfirm";
+import { useConfirm } from "@/components/ui/useConfirm";
 
 const toStatNumber = (value) => {
   if (typeof value === "number") return value;
@@ -129,7 +129,7 @@ export function useCharacterManagement(config, _activeTab) {
     confirm.require({
       message: `Are you sure you want to delete ${name}?`,
       header: "Confirm Delete",
-      icon: "pi pi-exclamation-triangle",
+      icon: "exclamation-triangle",
       rejectProps: {
         label: "Cancel",
         severity: "secondary",

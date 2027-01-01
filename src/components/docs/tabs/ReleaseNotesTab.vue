@@ -1,6 +1,6 @@
 <script setup>
 import { computed, onMounted, ref } from "vue";
-import ProgressSpinner from "primevue/progressspinner";
+import Spinner from "@/components/ui/Spinner.vue";
 import { useReleaseNotes } from "../../../composables/useReleaseNotes";
 import EmptyState from "../../ui/EmptyState.vue";
 import PageHeader from "../../ui/PageHeader.vue";
@@ -74,18 +74,18 @@ onMounted(async () => {
   <div class="rn">
     <PageHeader
       as="h3"
-      icon="pi pi-calendar"
+      icon="calendar"
       title="Release Notes"
       subtitle="Review command, documentation, and behavior changes by version."
     />
 
     <div v-if="loading" class="rn-state" role="status" aria-live="polite">
-      <ProgressSpinner style="width: 32px; height: 32px" strokeWidth="3" />
+      <Spinner style="width: 32px; height: 32px" strokeWidth="3" />
     </div>
     <div v-else-if="error" class="rn-state" role="alert">{{ error }}</div>
     <EmptyState
       v-else-if="!sortedReleases.length"
-      icon="pi pi-calendar"
+      icon="calendar"
       title="No release notes available"
     />
 

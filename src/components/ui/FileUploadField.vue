@@ -1,4 +1,5 @@
 <script setup>
+import AppIcon from "@/components/ui/AppIcon.vue";
 import { computed, ref, useId } from "vue";
 
 const props = defineProps({
@@ -47,7 +48,7 @@ defineExpose({ clear });
     />
     <label :for="id" class="file-upload-control">
       <span class="file-upload-action">
-        <i class="pi pi-upload" aria-hidden="true"></i>
+        <AppIcon name="upload" aria-hidden="true" />
         Choose file
       </span>
       <span class="file-upload-name">{{ selectedName || "No file selected" }}</span>

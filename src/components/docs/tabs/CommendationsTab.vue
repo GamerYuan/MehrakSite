@@ -1,4 +1,5 @@
 <script setup>
+import AppIcon from "@/components/ui/AppIcon.vue";
 import PageHeader from "../../ui/PageHeader.vue";
 import SurfaceCard from "../../ui/SurfaceCard.vue";
 </script>
@@ -7,7 +8,7 @@ import SurfaceCard from "../../ui/SurfaceCard.vue";
   <div class="com">
     <PageHeader
       as="h3"
-      icon="pi pi-star"
+      icon="star"
       title="Commendations"
       subtitle="Credit to the people who keep Mehrak online and improving."
     />
@@ -17,7 +18,7 @@ import SurfaceCard from "../../ui/SurfaceCard.vue";
 
       <div class="com-items">
         <div class="com-item">
-          <div class="com-item-icon"><i class="pi pi-users"></i></div>
+          <div class="com-item-icon"><AppIcon name="users" /></div>
           <div>
             <h5 class="com-item-title">Contributors</h5>
             <p class="com-item-text">GamerYuan</p>
@@ -25,7 +26,7 @@ import SurfaceCard from "../../ui/SurfaceCard.vue";
         </div>
 
         <div class="com-item">
-          <div class="com-item-icon"><i class="pi pi-heart"></i></div>
+          <div class="com-item-icon"><AppIcon name="heart" /></div>
           <div>
             <h5 class="com-item-title">HoYoverse Developers</h5>
             <p class="com-item-text">For creating fun games for all of us.</p>
@@ -33,7 +34,7 @@ import SurfaceCard from "../../ui/SurfaceCard.vue";
         </div>
 
         <div class="com-item">
-          <div class="com-item-icon"><i class="pi pi-thumbs-up"></i></div>
+          <div class="com-item-icon"><AppIcon name="thumbs-up" /></div>
           <div>
             <h5 class="com-item-title">You!</h5>
             <p class="com-item-text">We couldn't have made it this far without your support.</p>

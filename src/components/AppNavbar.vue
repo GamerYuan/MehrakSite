@@ -1,4 +1,5 @@
 <script setup>
+import AppIcon from "@/components/ui/AppIcon.vue";
 import { nextTick, onMounted, onUnmounted, ref, watch } from "vue";
 import { RouterLink, useRoute } from "vue-router";
 import ThemeToggle from "./ThemeToggle.vue";
@@ -117,7 +118,7 @@ onUnmounted(() => {
           {{ link.label }}
         </RouterLink>
         <a :href="githubUrl" target="_blank" rel="noopener noreferrer" class="nav-link">
-          Source <i class="pi pi-arrow-up-right" aria-hidden="true"></i>
+          Source <AppIcon name="arrow-up-right" aria-hidden="true" />
         </a>
       </div>
 
@@ -138,7 +139,7 @@ onUnmounted(() => {
           >
             <img v-if="user.avatarUrl" :src="user.avatarUrl" alt="" />
             <span>{{ user.username }}</span>
-            <i class="pi pi-chevron-down" aria-hidden="true"></i>
+            <AppIcon name="chevron-down" aria-hidden="true" />
           </button>
           <div v-show="accountOpen" id="account-menu" class="account-menu">
             <RouterLink to="/dashboard">Open dashboard</RouterLink>
@@ -154,7 +155,7 @@ onUnmounted(() => {
           disabled
         >
           <span>Log in</span>
-          <i class="pi pi-spin pi-spinner login-spinner" aria-hidden="true"></i>
+          <AppIcon name="spinner" class="animate-spin login-spinner" aria-hidden="true" />
         </button>
         <button v-else type="button" class="login-button" @click="login">Log in</button>
 
@@ -167,7 +168,7 @@ onUnmounted(() => {
           :aria-expanded="mobileMenuOpen"
           @click.stop="toggleMobileMenu"
         >
-          <i :class="mobileMenuOpen ? 'pi pi-times' : 'pi pi-bars'" aria-hidden="true"></i>
+          <AppIcon :name="mobileMenuOpen ? 'times' : 'bars'" aria-hidden="true" />
         </button>
       </div>
     </nav>
@@ -177,10 +178,10 @@ onUnmounted(() => {
         {{ link.label }}
       </RouterLink>
       <a :href="githubUrl" target="_blank" rel="noopener noreferrer">
-        Source <i class="pi pi-arrow-up-right" aria-hidden="true"></i>
+        Source <AppIcon name="arrow-up-right" aria-hidden="true" />
       </a>
       <a :href="discordInviteUrl" target="_blank" rel="noopener noreferrer">
-        Invite bot <i class="pi pi-arrow-up-right" aria-hidden="true"></i>
+        Invite bot <AppIcon name="arrow-up-right" aria-hidden="true" />
       </a>
       <button v-if="user" type="button" @click="handleLogout">Log out</button>
       <button
@@ -191,7 +192,7 @@ onUnmounted(() => {
         disabled
       >
         <span>Checking authentication</span>
-        <i class="pi pi-spin pi-spinner" aria-hidden="true"></i>
+        <AppIcon name="spinner" class="animate-spin" aria-hidden="true" />
       </button>
       <button v-else type="button" @click="login">Log in with Discord</button>
     </div>

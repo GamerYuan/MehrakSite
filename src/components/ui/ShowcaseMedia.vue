@@ -1,4 +1,5 @@
 <script setup>
+import { Expand } from "lucide-vue-next";
 import CommandPreview from "./CommandPreview.vue";
 
 defineProps({
@@ -18,7 +19,7 @@ defineEmits(["expand"]);
 </script>
 
 <template>
-  <figure class="showcase-media">
+  <figure class="showcase-media" :class="{ 'showcase-media--portrait': height > width }">
     <CommandPreview v-if="command" :command="command" :label="commandLabel">
       <button
         type="button"
@@ -37,6 +38,9 @@ defineEmits(["expand"]);
             decoding="async"
           />
         </picture>
+        <span v-if="height > width" class="showcase-media__more">
+          <Expand class="size-4" aria-hidden="true" /> View full record
+        </span>
       </button>
     </CommandPreview>
     <div v-else class="showcase-media__frame">
@@ -101,6 +105,33 @@ defineEmits(["expand"]);
   height: auto;
   border-radius: var(--radius-lg);
   object-fit: contain;
+}
+
+/* Keep portrait previews in the page scroll flow. The dialog shows the full record. */
+.showcase-media--portrait .showcase-media__zoom {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 8 / 5;
+  border-radius: var(--radius-lg);
+}
+
+.showcase-media--portrait picture {
+  position: absolute;
+  inset: 0;
+}
+
+.showcase-media__more {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-8) 0 var(--space-3);
+  background: linear-gradient(transparent, var(--bg-surface-sunken) 76%);
+  color: var(--text-primary);
+  font-size: var(--text-sm);
+  font-weight: 600;
 }
 
 .showcase-media figcaption {

@@ -1,11 +1,11 @@
 <script setup>
+import AppIcon from "@/components/ui/AppIcon.vue";
 import { computed, onMounted, ref } from "vue";
-import Button from "primevue/button";
-import Column from "primevue/column";
-import DataTable from "primevue/datatable";
-import InputText from "primevue/inputtext";
-import Select from "primevue/select";
-import { useConfirm } from "primevue/useconfirm";
+import Button from "@/components/ui/Button.vue";
+import DataTable from "@/components/ui/DataTable.vue";
+import InputText from "@/components/ui/InputText.vue";
+import Select from "@/components/ui/Select.vue";
+import { useConfirm } from "@/components/ui/useConfirm";
 import AdminActions from "../components/ui/AdminActions.vue";
 import AdminCollectionState from "../components/ui/AdminCollectionState.vue";
 import AdminFilterBar from "../components/ui/AdminFilterBar.vue";
@@ -98,7 +98,7 @@ const confirmDelete = (doc) => {
   confirm.require({
     message: `Are you sure you want to delete "${doc.name}"?`,
     header: "Confirm Delete",
-    icon: "pi pi-exclamation-triangle",
+    icon: "exclamation-triangle",
     rejectProps: { label: "Cancel", severity: "secondary", outlined: true },
     acceptProps: { label: "Delete", severity: "danger" },
     accept: () => handleDelete(doc),
@@ -151,11 +151,11 @@ onMounted(fetchDocuments);
       eyebrow="Administration / Documentation"
       title="Command documentation"
       subtitle="Create and maintain public command entries for permitted games."
-      icon="pi pi-book"
+      icon="book"
       class="management-header"
     >
       <template #actions>
-        <Button label="Add document" icon="pi pi-plus" @click="openAddModal" />
+        <Button label="Add document" icon="plus" @click="openAddModal" />
       </template>
     </PageHeader>
     <AdminCollectionState v-if="errorMsg" :error="errorMsg" @retry="fetchDocuments" />
@@ -180,8 +180,10 @@ onMounted(fetchDocuments);
         >
           <label class="search-field"
             ><span class="sr-only">Search documents by name</span
-            ><i class="pi pi-search" aria-hidden="true"></i
-            ><InputText v-model="searchQuery" placeholder="Search command name" fluid
+            ><AppIcon name="search" /><InputText
+              v-model="searchQuery"
+              placeholder="Search command name"
+              fluid
           /></label>
           <Select
             v-model="filterGame"
@@ -194,16 +196,22 @@ onMounted(fetchDocuments);
         </AdminFilterBar>
       </template>
       <DataTable
+        :columns="[
+          { key: 'name', header: 'Command' },
+          { key: 'description', header: 'Description' },
+          { key: 'game', header: 'Game', width: '8rem' },
+          { key: 'updatedAt', header: 'Last update', width: '9rem' },
+          { key: 'actions', header: 'Actions', width: '7rem' },
+        ]"
         :value="filteredDocuments"
         :loading="loading"
-        responsiveLayout="scroll"
         size="small"
         class="management-table"
       >
         <template #empty>
           <EmptyState
             class="table-empty"
-            icon="pi pi-book"
+            icon="book"
             title="No documents found"
             :description="
               documents.length
@@ -212,45 +220,34 @@ onMounted(fetchDocuments);
             "
           />
         </template>
-        <Column field="name" header="Command"
-          ><template #body="{ data }"
-            ><strong class="command-name">/{{ data.name }}</strong></template
-          ></Column
+        <template #name="{ data }"><strong class="command-name">/{{ data.name }}</strong></template>
+        <template #description="{ data }"
+          ><span class="description-cell">{{ data.description }}</span></template
         >
-        <Column field="description" header="Description"
-          ><template #body="{ data }"
-            ><span class="description-cell">{{ data.description }}</span></template
-          ></Column
+        <template #game="{ data }"><GameTag :game="data.game" size="small" /></template>
+        <template #updatedAt="{ data }"
+          ><time class="date-cell">{{ formatDate(data.updatedAt) }}</time></template
         >
-        <Column field="game" header="Game" style="width: 8rem"
-          ><template #body="{ data }"><GameTag :game="data.game" size="small" /></template
-        ></Column>
-        <Column field="updatedAt" header="Last update" style="width: 9rem"
-          ><template #body="{ data }"
-            ><time class="date-cell">{{ formatDate(data.updatedAt) }}</time></template
-          ></Column
-        >
-        <Column header="Actions" style="width: 7rem"
-          ><template #body="{ data }"
-            ><div class="row-actions">
-              <Button
-                icon="pi pi-pencil"
-                severity="secondary"
-                text
-                rounded
-                aria-label="Edit document"
-                :disabled="!hasGameWriteAccess(data.game)"
-                @click="openEditModal(data)"
-              /><Button
-                icon="pi pi-trash"
-                severity="danger"
-                text
-                rounded
-                aria-label="Delete document"
-                :disabled="!hasGameWriteAccess(data.game)"
-                @click="confirmDelete(data)"
-              /></div></template
-        ></Column>
+        <template #actions="{ data }"
+          ><div class="row-actions">
+            <Button
+              icon="pencil"
+              severity="secondary"
+              text
+              rounded
+              aria-label="Edit document"
+              :disabled="!hasGameWriteAccess(data.game)"
+              @click="openEditModal(data)"
+            /><Button
+              icon="trash"
+              severity="danger"
+              text
+              rounded
+              aria-label="Delete document"
+              :disabled="!hasGameWriteAccess(data.game)"
+              @click="confirmDelete(data)"
+            /></div
+        ></template>
       </DataTable>
     </AdminPanel>
     <div class="mobile-records" aria-label="Documentation records">
@@ -275,7 +272,7 @@ onMounted(fetchDocuments);
           <AdminActions :pending="saving" label="Document actions">
             <Button
               label="Edit"
-              icon="pi pi-pencil"
+              icon="pencil"
               severity="secondary"
               :disabled="saving || !hasGameWriteAccess(doc.game)"
               @click="openEditModal(doc)"
@@ -283,7 +280,7 @@ onMounted(fetchDocuments);
             <template #destructive>
               <Button
                 label="Delete"
-                icon="pi pi-trash"
+                icon="trash"
                 severity="danger"
                 :disabled="saving || !hasGameWriteAccess(doc.game)"
                 @click="confirmDelete(doc)"
@@ -354,7 +351,7 @@ onMounted(fetchDocuments);
   position: relative;
   display: block;
 }
-.search-field i {
+.search-field svg {
   position: absolute;
   z-index: 1;
   top: 50%;
@@ -456,7 +453,7 @@ onMounted(fetchDocuments);
 }
 
 @media (max-width: 640px) {
-  .management-header :deep(.page-header-actions .p-button) {
+  .management-header :deep(.page-header-actions [data-slot="button"]) {
     width: 100%;
   }
   .filters-row {

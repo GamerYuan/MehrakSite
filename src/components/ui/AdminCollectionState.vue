@@ -1,7 +1,7 @@
 <script setup>
-import Button from "primevue/button";
-import Message from "primevue/message";
-import ProgressSpinner from "primevue/progressspinner";
+import Button from "@/components/ui/Button.vue";
+import Alert from "@/components/ui/Alert.vue";
+import Spinner from "@/components/ui/Spinner.vue";
 import EmptyState from "./EmptyState.vue";
 
 defineProps({
@@ -20,16 +20,16 @@ defineEmits(["retry", "clear"]);
 
 <template>
   <div v-if="loading" class="collection-state" role="status" aria-live="polite" aria-busy="true">
-    <ProgressSpinner style="width: 2rem; height: 2rem" strokeWidth="4" />
+    <Spinner style="width: 2rem; height: 2rem" strokeWidth="4" />
     <span>{{ loadingLabel }}</span>
   </div>
   <div v-else-if="error" class="collection-error" role="alert">
-    <Message severity="error" :closable="false">{{ error }}</Message>
-    <Button label="Retry" icon="pi pi-refresh" severity="secondary" @click="$emit('retry')" />
+    <Alert severity="error">{{ error }}</Alert>
+    <Button label="Retry" icon="refresh" severity="secondary" @click="$emit('retry')" />
   </div>
   <EmptyState
     v-else-if="filtered"
-    icon="pi pi-filter-slash"
+    icon="filter-slash"
     :title="filteredTitle"
     description="Clear the active criteria to restore all records."
   >

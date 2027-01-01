@@ -1,6 +1,6 @@
 import { computed, ref } from "vue";
 import { useApi } from "../useApi";
-import { useConfirm } from "primevue/useconfirm";
+import { useConfirm } from "@/components/ui/useConfirm";
 
 export const WEAPON_TYPES = [
   { value: 1, label: "Sword" },
@@ -145,7 +145,7 @@ export function useWeaponIcons(config, _activeTab) {
       confirm.require({
         message: "Are you sure you want to overwrite this weapon icon?",
         header: "Confirm Upload",
-        icon: "pi pi-exclamation-triangle",
+        icon: "exclamation-triangle",
         rejectProps: {
           label: "Cancel",
           severity: "secondary",

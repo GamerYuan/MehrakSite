@@ -1,15 +1,15 @@
 <script setup>
+import AppIcon from "@/components/ui/AppIcon.vue";
 import { computed, onMounted, ref } from "vue";
-import Column from "primevue/column";
-import DataTable from "primevue/datatable";
-import Message from "primevue/message";
-import ProgressSpinner from "primevue/progressspinner";
-import Tab from "primevue/tab";
-import TabList from "primevue/tablist";
-import TabPanel from "primevue/tabpanel";
-import TabPanels from "primevue/tabpanels";
-import Tabs from "primevue/tabs";
-import Tag from "primevue/tag";
+import DataTable from "@/components/ui/DataTable.vue";
+import Alert from "@/components/ui/Alert.vue";
+import Spinner from "@/components/ui/Spinner.vue";
+import Tab from "@/components/ui/Tab.vue";
+import TabList from "@/components/ui/TabList.vue";
+import TabPanel from "@/components/ui/TabPanel.vue";
+import TabPanels from "@/components/ui/TabPanels.vue";
+import Tabs from "@/components/ui/Tabs.vue";
+import Badge from "@/components/ui/Badge.vue";
 import EmptyState from "../../ui/EmptyState.vue";
 import PageHeader from "../../ui/PageHeader.vue";
 import { gameConfigs } from "../../../configs/gameConfigs";
@@ -36,14 +36,14 @@ const filteredAliases = computed(() => {
 <template>
   <div class="alias">
     <PageHeader
-      icon="pi pi-tags"
+      icon="tags"
       title="Character Aliases"
       subtitle="Check the alternate names accepted by each game's commands."
     />
 
     <div class="alias-search-wrap">
       <label for="alias-search">Search aliases</label>
-      <i class="pi pi-search alias-search-icon"></i>
+      <AppIcon name="search" class="alias-search-icon" />
       <input
         id="alias-search"
         v-model="searchQuery"
@@ -54,12 +54,12 @@ const filteredAliases = computed(() => {
     </div>
 
     <div v-if="loading" class="alias-state" role="status" aria-live="polite">
-      <ProgressSpinner style="width: 36px; height: 36px" strokeWidth="3" />
+      <Spinner style="width: 36px; height: 36px" strokeWidth="3" />
       <span>Loading aliases...</span>
     </div>
 
     <div v-else-if="error" class="alias-state" role="alert">
-      <Message severity="error" :closable="false">{{ error }}</Message>
+      <Alert severity="error">{{ error }}</Alert>
     </div>
 
     <div v-else class="alias-tabs">
@@ -78,42 +78,36 @@ const filteredAliases = computed(() => {
             />
             <EmptyState
               v-else-if="filteredAliases.length === 0"
-              icon="pi pi-search"
+              icon="search"
               title="No aliases matched"
               :description="`No results found for '${searchQuery}'.`"
             />
             <DataTable
+              :columns="[
+                { key: 'name', header: 'Character Name', sortable: true, width: '30%' },
+                { key: 'aliases', header: 'Aliases' },
+              ]"
               v-else
               :value="filteredAliases"
-              paginator
               :rows="10"
               sortField="name"
-              :sortOrder="1"
               class="alias-table"
-              :pt="{
-                root: { class: 'table-root' },
-                headerRow: { class: 'table-header-row' },
-                row: { class: 'table-body-row' },
-              }"
             >
-              <Column field="name" header="Character Name" sortable style="width: 30%">
-                <template #body="{ data }">
-                  <span class="char-name">{{ data.name }}</span>
-                </template>
-              </Column>
-              <Column header="Aliases">
-                <template #body="{ data }">
-                  <div class="alias-tags">
-                    <Tag
-                      v-for="alias in data.aliases"
-                      :key="alias"
-                      :value="alias"
-                      severity="secondary"
-                      class="alias-tag"
-                    />
-                  </div>
-                </template>
-              </Column>
+              <template #name="{ data }">
+                <span class="char-name">{{ data.name }}</span>
+              </template>
+
+              <template #aliases="{ data }">
+                <div class="alias-tags">
+                  <Badge
+                    v-for="alias in data.aliases"
+                    :key="alias"
+                    :value="alias"
+                    severity="secondary"
+                    class="alias-tag"
+                  />
+                </div>
+              </template>
             </DataTable>
           </TabPanel>
         </TabPanels>
@@ -182,24 +176,24 @@ const filteredAliases = computed(() => {
   color: var(--text-muted);
 }
 
-.alias-tabs :deep(.p-tabs) {
+.alias-tabs :deep([data-slot="tabs"]) {
   border-radius: 0.75rem;
 }
 
-.alias-tabs :deep(.p-tablist) {
+.alias-tabs :deep([role="tablist"]) {
   background: var(--bg-surface);
   border: 1px solid var(--border-primary);
 }
 
-.alias-tabs :deep(.p-tab) {
+.alias-tabs :deep([role="tab"]) {
   color: var(--text-secondary);
 }
 
-.alias-tabs :deep(.p-tab.p-tab-active) {
+.alias-tabs :deep([role="tab"][data-state="active"]) {
   color: var(--accent);
 }
 
-.alias-tabs :deep(.p-tabpanels) {
+.alias-tabs :deep([data-slot="tab-panels"]) {
   background: transparent;
   padding: 1rem 0;
 }
@@ -211,7 +205,7 @@ const filteredAliases = computed(() => {
   overflow: hidden;
 }
 
-.alias-table :deep(.p-datatable-thead > tr > th) {
+.alias-table :deep(thead > tr > th) {
   background: var(--bg-surface);
   color: var(--text-secondary);
   font-weight: 600;
@@ -219,22 +213,22 @@ const filteredAliases = computed(() => {
   border-bottom: 1px solid var(--border-primary);
 }
 
-.alias-table :deep(.p-datatable-tbody > tr) {
+.alias-table :deep(tbody > tr) {
   background: transparent;
   transition: background 0.1s ease;
 }
 
-.alias-table :deep(.p-datatable-tbody > tr:hover) {
+.alias-table :deep(tbody > tr:hover) {
   background: var(--bg-surface);
 }
 
-.alias-table :deep(.p-datatable-tbody > tr > td) {
+.alias-table :deep(tbody > tr > td) {
   border-bottom: 1px solid var(--border-primary);
   color: var(--text-secondary);
   font-size: 0.8125rem;
 }
 
-.alias-table :deep(.p-datatable-tbody > tr:last-child > td) {
+.alias-table :deep(tbody > tr:last-child > td) {
   border-bottom: none;
 }
 

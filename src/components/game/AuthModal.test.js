@@ -10,7 +10,7 @@ vi.mock("../../composables/game/injectKey", () => ({
   useGameViewInject: () => testState.gameView,
 }));
 
-vi.mock("primevue/button", async () => {
+vi.mock("@/components/ui/Button.vue", async () => {
   const { defineComponent, h } = await import("vue");
   return {
     default: defineComponent({
@@ -27,7 +27,7 @@ vi.mock("primevue/button", async () => {
   };
 });
 
-vi.mock("primevue/dialog", async () => {
+vi.mock("@/components/ui/Dialog.vue", async () => {
   const { defineComponent, h } = await import("vue");
   return {
     default: defineComponent({
@@ -55,8 +55,8 @@ vi.mock("primevue/dialog", async () => {
   };
 });
 
-vi.mock("primevue/message", () => ({ default: testState.emptyComponent }));
-vi.mock("primevue/password", () => ({ default: testState.emptyComponent }));
+vi.mock("@/components/ui/Alert.vue", () => ({ default: testState.emptyComponent }));
+vi.mock("@/components/ui/Password.vue", () => ({ default: testState.emptyComponent }));
 
 import AuthModal from "./AuthModal.vue";
 

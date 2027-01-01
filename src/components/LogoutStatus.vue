@@ -1,4 +1,5 @@
 <script setup>
+import AppIcon from "@/components/ui/AppIcon.vue";
 import { useAuth } from "../composables/useAuth";
 
 const { logout, logoutStatus, logoutError } = useAuth();
@@ -11,7 +12,7 @@ const retryLogout = () => {
 <template>
   <div v-if="logoutStatus === 'failed'" class="logout-status" role="alert">
     <div class="logout-status-content">
-      <i class="pi pi-exclamation-triangle" aria-hidden="true"></i>
+      <AppIcon name="exclamation-triangle" aria-hidden="true" />
       <span>{{ logoutError }}</span>
       <button type="button" class="logout-retry" @click="retryLogout">Try again</button>
     </div>

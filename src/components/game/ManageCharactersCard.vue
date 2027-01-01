@@ -1,9 +1,9 @@
 <script setup>
-import Button from "primevue/button";
-import Card from "primevue/card";
-import Checkbox from "primevue/checkbox";
-import Dialog from "primevue/dialog";
-import InputText from "primevue/inputtext";
+import Button from "@/components/ui/Button.vue";
+import Card from "@/components/ui/Card.vue";
+import Checkbox from "@/components/ui/Checkbox.vue";
+import Dialog from "@/components/ui/Dialog.vue";
+import InputText from "@/components/ui/InputText.vue";
 import AdminCollectionState from "../ui/AdminCollectionState.vue";
 import { computed } from "vue";
 import { useGameViewInject } from "../../composables/game/injectKey";
@@ -57,7 +57,7 @@ const formatStat = (value) => {
           />
           <Button
             label="Add character"
-            icon="pi pi-plus"
+            icon="plus"
             @click="gv.addCharacter"
             :loading="gv.manageLoading"
           />
@@ -111,7 +111,7 @@ const formatStat = (value) => {
                   v-if="
                     !personalPortraits && gv.config.hasStatEdit && gv.canManageCapability('stats')
                   "
-                  icon="pi pi-pencil"
+                  icon="pencil"
                   severity="info"
                   text
                   @click="gv.openEditStatModal(item.name)"
@@ -120,7 +120,7 @@ const formatStat = (value) => {
                 />
                 <Button
                   v-if="personalPortraits || gv.canManageCapability('portraits')"
-                  icon="pi pi-image"
+                  icon="image"
                   severity="info"
                   text
                   :aria-label="
@@ -136,7 +136,7 @@ const formatStat = (value) => {
                 />
                 <Button
                   v-if="!personalPortraits && gv.canManageCapability('characters')"
-                  icon="pi pi-trash"
+                  icon="trash"
                   severity="danger"
                   text
                   @click="gv.deleteCharacter(item.name)"
@@ -160,8 +160,7 @@ const formatStat = (value) => {
     <div class="flex flex-col gap-4">
       <p class="text-(--text-secondary)">
         Server ID not found for character
-        <strong class="text-(--text-primary)">{{ gv.missingServerIdCharacter }}</strong
-        >.
+        <strong class="text-(--text-primary)">{{ gv.missingServerIdCharacter }}</strong>.
       </p>
       <div class="flex justify-end">
         <Button label="OK" severity="secondary" @click="gv.showMissingServerIdModal = false" />

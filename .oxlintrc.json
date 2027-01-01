@@ -40,6 +40,8 @@
     "confirm": "readonly",
     "fetch": "readonly",
     "defineProps": "readonly",
+    "defineOptions": "readonly",
+    "defineModel": "readonly",
     "defineEmits": "readonly",
     "defineExpose": "readonly",
     "withDefaults": "readonly",

@@ -1,13 +1,14 @@
 <script setup>
+import AppIcon from "@/components/ui/AppIcon.vue";
 import { computed, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
-import Message from "primevue/message";
-import ProgressSpinner from "primevue/progressspinner";
-import Tab from "primevue/tab";
-import TabList from "primevue/tablist";
-import TabPanel from "primevue/tabpanel";
-import TabPanels from "primevue/tabpanels";
-import Tabs from "primevue/tabs";
+import Alert from "@/components/ui/Alert.vue";
+import Spinner from "@/components/ui/Spinner.vue";
+import Tab from "@/components/ui/Tab.vue";
+import TabList from "@/components/ui/TabList.vue";
+import TabPanel from "@/components/ui/TabPanel.vue";
+import TabPanels from "@/components/ui/TabPanels.vue";
+import Tabs from "@/components/ui/Tabs.vue";
 import DocCard from "../components/docs/DocCard.vue";
 import DocDetailModal from "../components/docs/DocDetailModal.vue";
 import DocSearchBar from "../components/docs/DocSearchBar.vue";
@@ -39,11 +40,11 @@ const {
 } = useDocs();
 
 const navItems = [
-  { key: "getting-started", label: "Getting Started", icon: "pi pi-compass" },
-  { key: "commands", label: "Command Index", icon: "pi pi-hashtag" },
-  { key: "alias", label: "Character Aliases", icon: "pi pi-tags" },
-  { key: "faq", label: "FAQ", icon: "pi pi-question-circle" },
-  { key: "appendix", label: "Appendix", icon: "pi pi-folder-open" },
+  { key: "getting-started", label: "Getting Started", icon: "compass" },
+  { key: "commands", label: "Command Index", icon: "hashtag" },
+  { key: "alias", label: "Character Aliases", icon: "tags" },
+  { key: "faq", label: "FAQ", icon: "question-circle" },
+  { key: "appendix", label: "Appendix", icon: "folder-open" },
 ];
 
 const appendixTabs = [
@@ -174,12 +175,9 @@ const clearCommandSearch = () => handleSearchChange("");
         aria-controls="mobile-docs-menu"
         @click="mobileNavOpen = !mobileNavOpen"
       >
-        <i :class="activeNavItem.icon" aria-hidden="true"></i>
+        <AppIcon :name="activeNavItem.icon" aria-hidden="true" />
         <span>{{ activeNavItem.label }}</span>
-        <i
-          :class="mobileNavOpen ? 'pi pi-chevron-up' : 'pi pi-chevron-down'"
-          aria-hidden="true"
-        ></i>
+        <AppIcon :name="mobileNavOpen ? 'chevron-up' : 'chevron-down'" aria-hidden="true" />
       </button>
       <div v-show="mobileNavOpen" id="mobile-docs-menu" class="mobile-nav-menu">
         <button
@@ -190,9 +188,9 @@ const clearCommandSearch = () => handleSearchChange("");
           :aria-current="activeTab === item.key ? 'page' : undefined"
           @click="handleTabChange(item.key)"
         >
-          <i :class="item.icon" aria-hidden="true"></i>
+          <AppIcon :name="item.icon" aria-hidden="true" />
           <strong>{{ item.label }}</strong>
-          <i v-if="activeTab === item.key" class="pi pi-check" aria-hidden="true"></i>
+          <AppIcon v-if="activeTab === item.key" name="check" aria-hidden="true" />
         </button>
       </div>
     </div>
@@ -211,7 +209,7 @@ const clearCommandSearch = () => handleSearchChange("");
             :aria-current="activeTab === item.key ? 'page' : undefined"
             @click="handleTabChange(item.key)"
           >
-            <i :class="item.icon" aria-hidden="true"></i>
+            <AppIcon :name="item.icon" aria-hidden="true" />
             <span>{{ item.label }}</span>
           </button>
         </nav>
@@ -239,17 +237,17 @@ const clearCommandSearch = () => handleSearchChange("");
           />
 
           <div v-if="loading" class="state-box" role="status" aria-live="polite">
-            <ProgressSpinner style="width: 2.25rem; height: 2.25rem" strokeWidth="3" />
+            <Spinner style="width: 2.25rem; height: 2.25rem" strokeWidth="3" />
             <span>Consulting the command catalogue…</span>
           </div>
 
           <div v-else-if="docsError" class="state-box" role="alert">
-            <Message severity="error" :closable="false">{{ docsError }}</Message>
+            <Alert severity="error">{{ docsError }}</Alert>
           </div>
 
           <EmptyState
             v-else-if="Object.keys(groupedDocuments).length === 0"
-            icon="pi pi-search"
+            icon="search"
             :title="searchQuery ? `No command matches “${searchQuery}”` : 'No commands available'"
             :description="
               searchQuery
@@ -422,7 +420,7 @@ const clearCommandSearch = () => handleSearchChange("");
   font-weight: 600;
 }
 
-.nav-item > i {
+.nav-item > svg {
   font-size: 0.75rem;
 }
 
@@ -504,24 +502,24 @@ const clearCommandSearch = () => handleSearchChange("");
   gap: var(--space-4);
 }
 
-.appendix-tabs :deep(.p-tablist) {
+.appendix-tabs :deep([role="tablist"]) {
   overflow-x: auto;
   border-bottom: 1px solid var(--border-secondary);
   background: transparent;
 }
 
-.appendix-tabs :deep(.p-tab) {
+.appendix-tabs :deep([role="tab"]) {
   padding: var(--space-3) var(--space-4);
   color: var(--text-secondary);
   font-size: var(--text-sm);
   white-space: nowrap;
 }
 
-.appendix-tabs :deep(.p-tab.p-tab-active) {
+.appendix-tabs :deep([role="tab"][data-state="active"]) {
   color: var(--accent-strong);
 }
 
-.appendix-tabs :deep(.p-tabpanels) {
+.appendix-tabs :deep([data-slot="tab-panels"]) {
   min-width: 0;
   padding: var(--space-8) 0 0;
   background: transparent;

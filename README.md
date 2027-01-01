@@ -6,7 +6,7 @@ Vue 3 dashboard for managing HoYoLAB-linked game accounts (Genshin Impact, Honka
 
 - Vue 3 (Composition API, `<script setup>`, plain JS)
 - Vite 7, Tailwind CSS v4
-- PrimeVue v4 with Aura preset
+- shadcn-vue components with Reka UI and Lucide icons
 - vue-router, Vitest, oxlint, oxfmt
 
 ## Commands

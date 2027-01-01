@@ -1,8 +1,9 @@
 <script setup>
+import AppIcon from "@/components/ui/AppIcon.vue";
 import { computed, onUnmounted, ref, watch } from "vue";
-import Dialog from "primevue/dialog";
-import Message from "primevue/message";
-import ProgressSpinner from "primevue/progressspinner";
+import Dialog from "@/components/ui/Dialog.vue";
+import Alert from "@/components/ui/Alert.vue";
+import Spinner from "@/components/ui/Spinner.vue";
 import GameTag from "./GameTag.vue";
 
 const props = defineProps({
@@ -80,11 +81,11 @@ onUnmounted(() => globalThis.clearTimeout(copyTimer));
     </template>
 
     <div v-if="loading" class="modal-loader" role="status" aria-live="polite">
-      <ProgressSpinner style="width: 2rem; height: 2rem" strokeWidth="3" />
+      <Spinner style="width: 2rem; height: 2rem" strokeWidth="3" />
       <span>Loading command details…</span>
     </div>
 
-    <Message v-else-if="error" severity="error" :closable="false">{{ error }}</Message>
+    <Alert v-else-if="error" severity="error">{{ error }}</Alert>
 
     <div v-else-if="doc" class="modal-body">
       <section class="description-panel" aria-labelledby="command-description-title">
@@ -104,7 +105,7 @@ onUnmounted(() => globalThis.clearTimeout(copyTimer));
             :aria-label="copied ? 'Command copied' : 'Copy command usage'"
             @click="copyUsage"
           >
-            <i :class="copied ? 'pi pi-check' : 'pi pi-copy'" aria-hidden="true"></i>
+            <AppIcon :name="copied ? 'check' : 'copy'" aria-hidden="true" />
             <span>{{ copied ? "Copied" : "Copy" }}</span>
           </button>
         </header>
@@ -384,12 +385,12 @@ onUnmounted(() => globalThis.clearTimeout(copyTimer));
   background: var(--code-bg);
 }
 
-:deep(.p-dialog-header) {
+:deep([data-slot="dialog-header"]) {
   padding: var(--space-5) var(--space-6);
   border-bottom: 1px solid var(--border-primary);
 }
 
-:deep(.p-dialog-content) {
+:deep([data-slot="dialog-body"]) {
   padding: var(--space-6);
 }
 
@@ -407,8 +408,8 @@ onUnmounted(() => globalThis.clearTimeout(copyTimer));
     grid-template-columns: minmax(0, 1fr);
   }
 
-  :deep(.p-dialog-header),
-  :deep(.p-dialog-content) {
+  :deep([data-slot="dialog-header"]),
+  :deep([data-slot="dialog-body"]) {
     padding: var(--space-4);
   }
 }

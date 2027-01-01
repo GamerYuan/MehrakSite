@@ -1,4 +1,5 @@
 <script setup>
+import AppIcon from "@/components/ui/AppIcon.vue";
 defineProps({
   tone: {
     type: String,
@@ -13,7 +14,7 @@ defineProps({
 
 <template>
   <span :class="['status-pill', `status-pill-${tone}`]">
-    <i v-if="icon" :class="icon" aria-hidden="true"></i>
+    <AppIcon v-if="icon" :name="icon" aria-hidden="true" />
     <slot />
   </span>
 </template>

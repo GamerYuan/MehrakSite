@@ -1,8 +1,9 @@
 <script setup>
+import AppIcon from "@/components/ui/AppIcon.vue";
 import { onUnmounted, ref, watch } from "vue";
-import Button from "primevue/button";
-import Dialog from "primevue/dialog";
-import Message from "primevue/message";
+import Button from "@/components/ui/Button.vue";
+import Dialog from "@/components/ui/Dialog.vue";
+import Alert from "@/components/ui/Alert.vue";
 import FileUploadField from "../ui/FileUploadField.vue";
 
 const props = defineProps({
@@ -201,7 +202,11 @@ onUnmounted(() => {
         v-if="props.loading"
         class="absolute inset-0 z-10 flex items-center justify-center rounded-(--radius-lg) bg-(--bg-overlay)"
       >
-        <i class="pi pi-spin pi-spinner text-2xl text-(--text-primary)" aria-hidden="true"></i>
+        <AppIcon
+          name="spinner"
+          class="animate-spin text-2xl text-(--text-primary)"
+          aria-hidden="true"
+        />
       </div>
 
       <div class="flex flex-col gap-4">
@@ -212,7 +217,7 @@ onUnmounted(() => {
           remaining)
         </p>
 
-        <Message severity="info" :closable="false">
+        <Alert severity="info">
           <div class="text-sm">
             <div><strong>Requirements:</strong></div>
             <ul class="list-disc pl-5 mt-1 space-y-0.5">
@@ -222,7 +227,7 @@ onUnmounted(() => {
               <li>NSFW content will be rejected</li>
             </ul>
           </div>
-        </Message>
+        </Alert>
 
         <FileUploadField
           ref="fileInput"
@@ -242,15 +247,13 @@ onUnmounted(() => {
         </div>
 
         <div>
-          <Message v-if="fileError" severity="error" :closable="false">
+          <Alert v-if="fileError" severity="error">
             {{ fileError }}
-          </Message>
-          <Message v-else-if="nsfwError" severity="error" :closable="false">
+          </Alert>
+          <Alert v-else-if="nsfwError" severity="error">
             {{ nsfwError }}
-          </Message>
-          <Message v-else-if="modelLoading" severity="warn" :closable="false">
-            Loading NSFW classifier model...
-          </Message>
+          </Alert>
+          <Alert v-else-if="modelLoading" severity="warn"> Loading NSFW classifier model... </Alert>
         </div>
 
         <div class="flex justify-end gap-2 mt-2">
@@ -280,7 +283,7 @@ onUnmounted(() => {
   border-radius: var(--radius-xl);
 }
 
-:deep(.portrait-upload-dialog .p-dialog-header) {
+:deep(.portrait-upload-dialog [data-slot="dialog-header"]) {
   border-bottom: 1px solid var(--border-primary);
 }
 </style>

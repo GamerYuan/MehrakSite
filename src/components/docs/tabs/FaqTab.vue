@@ -1,9 +1,9 @@
 <script setup>
 import { RouterLink } from "vue-router";
-import Accordion from "primevue/accordion";
-import AccordionContent from "primevue/accordioncontent";
-import AccordionHeader from "primevue/accordionheader";
-import AccordionPanel from "primevue/accordionpanel";
+import Accordion from "@/components/ui/Accordion.vue";
+import AccordionContent from "@/components/ui/AccordionContent.vue";
+import AccordionHeader from "@/components/ui/AccordionHeader.vue";
+import AccordionPanel from "@/components/ui/AccordionPanel.vue";
 import PageHeader from "../../ui/PageHeader.vue";
 import SurfaceCard from "../../ui/SurfaceCard.vue";
 
@@ -49,14 +49,14 @@ const faqItems = [
 <template>
   <div class="faq">
     <PageHeader
-      icon="pi pi-question-circle"
+      icon="question-circle"
       title="FAQ"
       subtitle="Direct answers to common setup, privacy, and command questions."
     />
 
     <SurfaceCard as="div" compact>
-      <Accordion value="" multiple expandIcon="pi pi-chevron-down" collapseIcon="pi pi-chevron-up">
-        <AccordionPanel v-for="(item, index) in faqItems" :key="index" :value="index">
+      <Accordion type="multiple">
+        <AccordionPanel v-for="(item, index) in faqItems" :key="index" :value="String(index)">
           <AccordionHeader>{{ item.question }}</AccordionHeader>
           <AccordionContent>
             <p class="faq-answer">

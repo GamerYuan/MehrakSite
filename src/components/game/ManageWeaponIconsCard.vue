@@ -1,17 +1,19 @@
 <script setup>
-import Button from "primevue/button";
-import Card from "primevue/card";
-import Checkbox from "primevue/checkbox";
-import Dialog from "primevue/dialog";
-import ImageCompare from "primevue/imagecompare";
-import Message from "primevue/message";
-import Popover from "primevue/popover";
-import Select from "primevue/select";
-import Tab from "primevue/tab";
-import TabList from "primevue/tablist";
-import TabPanel from "primevue/tabpanel";
-import TabPanels from "primevue/tabpanels";
-import Tabs from "primevue/tabs";
+import { useObjectUrl } from "@vueuse/core";
+import AppIcon from "@/components/ui/AppIcon.vue";
+import Button from "@/components/ui/Button.vue";
+import Card from "@/components/ui/Card.vue";
+import Checkbox from "@/components/ui/Checkbox.vue";
+import Dialog from "@/components/ui/Dialog.vue";
+import ImageCompare from "@/components/ui/ImageCompare.vue";
+import Alert from "@/components/ui/Alert.vue";
+import Popover from "@/components/ui/Popover.vue";
+import Select from "@/components/ui/Select.vue";
+import Tab from "@/components/ui/Tab.vue";
+import TabList from "@/components/ui/TabList.vue";
+import TabPanel from "@/components/ui/TabPanel.vue";
+import TabPanels from "@/components/ui/TabPanels.vue";
+import Tabs from "@/components/ui/Tabs.vue";
 import { onBeforeUnmount, ref } from "vue";
 import { useGameViewInject } from "../../composables/game/injectKey";
 import { RARITIES, WEAPON_TYPES } from "../../composables/game/useWeaponIcons";
@@ -31,7 +33,9 @@ const showCompare = ref(false);
 const showUploadModal = ref(false);
 const uploadTab = ref("0");
 const selectedFile = ref(null);
-const filePreviewUrl = ref(null);
+const filePreviewUrl = useObjectUrl(selectedFile);
+const directFile = ref(null);
+const directPreviewUrl = useObjectUrl(directFile);
 const processing = ref(false);
 const uploading = ref(false);
 const processFileInput = ref(null);
@@ -50,12 +54,6 @@ const weaponTypeLabel = (id) => {
 const weaponRarity = (id) => Math.floor(id / 100) % 10;
 
 const formatWeaponOption = (w) => `${w.id} (${weaponTypeLabel(w.id)}, ${weaponRarity(w.id)} star)`;
-
-const onFileSelect = (file) => {
-  selectedFile.value = file;
-  if (filePreviewUrl.value) URL.revokeObjectURL(filePreviewUrl.value);
-  filePreviewUrl.value = URL.createObjectURL(file);
-};
 
 const handleProcess = async () => {
   const weaponId = gv.selectedWeaponId;
@@ -103,8 +101,7 @@ const handleUpload = async (file) => {
 const closeUploadModal = () => {
   showUploadModal.value = false;
   selectedFile.value = null;
-  if (filePreviewUrl.value) URL.revokeObjectURL(filePreviewUrl.value);
-  filePreviewUrl.value = null;
+  directFile.value = null;
   processing.value = false;
   uploading.value = false;
   uploadTab.value = "0";
@@ -118,7 +115,6 @@ const onWeaponChange = () => {
 };
 
 onBeforeUnmount(() => {
-  if (filePreviewUrl.value) URL.revokeObjectURL(filePreviewUrl.value);
   if (tempProcessedUrl.value) URL.revokeObjectURL(tempProcessedUrl.value);
 });
 </script>
@@ -157,7 +153,7 @@ onBeforeUnmount(() => {
               @update:model-value="onWeaponChange"
             />
             <Button
-              icon="pi pi-sliders-h"
+              icon="sliders-h"
               severity="secondary"
               outlined
               @click="toggleFilter"
@@ -221,13 +217,13 @@ onBeforeUnmount(() => {
                 v-if="gv.hasBase && (gv.hasAscended || tempProcessedUrl)"
                 label="Compare"
                 severity="secondary"
-                icon="pi pi-arrows-h"
+                icon="arrows-h"
                 @click="showCompare = true"
               />
               <Button
                 v-if="tempProcessedFile"
                 label="Upload"
-                icon="pi pi-upload"
+                icon="upload"
                 :loading="uploading"
                 :disabled="uploading"
                 @click="handleTempUpload"
@@ -298,7 +294,11 @@ onBeforeUnmount(() => {
         v-if="processing || uploading"
         class="absolute inset-0 z-10 flex items-center justify-center rounded-(--radius-lg) bg-(--bg-overlay)"
       >
-        <i class="pi pi-spin pi-spinner text-2xl text-(--text-primary)" aria-hidden="true"></i>
+        <AppIcon
+          name="spinner"
+          class="animate-spin text-2xl text-(--text-primary)"
+          aria-hidden="true"
+        />
       </div>
 
       <Tabs v-model:value="uploadTab">
@@ -310,12 +310,12 @@ onBeforeUnmount(() => {
           <!-- Tab 1: Process via Pipeline -->
           <TabPanel value="0">
             <div class="flex flex-col gap-4">
-              <Message severity="info" :closable="false">
+              <Alert severity="info">
                 <div class="text-sm">
                   Upload an unprocessed ascended image. The pipeline will align and crop it to
                   200x200 using the base icon as reference.
                 </div>
-              </Message>
+              </Alert>
 
               <FileUploadField
                 ref="processFileInput"
@@ -324,7 +324,7 @@ onBeforeUnmount(() => {
                 accept="image/png"
                 :disabled="processing"
                 :status="processing ? 'Processing image...' : ''"
-                @select="onFileSelect"
+                @select="selectedFile = $event"
               />
 
               <!-- Large preview -->
@@ -356,11 +356,11 @@ onBeforeUnmount(() => {
           <!-- Tab 2: Upload Processed -->
           <TabPanel value="1">
             <div class="flex flex-col gap-4">
-              <Message severity="info" :closable="false">
+              <Alert severity="info">
                 <div class="text-sm">
                   Upload an already-processed 200x200 PNG ascended icon directly.
                 </div>
-              </Message>
+              </Alert>
 
               <FileUploadField
                 ref="directFileInput"
@@ -369,15 +369,15 @@ onBeforeUnmount(() => {
                 accept="image/png"
                 :disabled="uploading"
                 :status="uploading ? 'Uploading image...' : ''"
-                @select="onFileSelect"
+                @select="directFile = $event"
               />
 
               <!-- Large preview -->
               <div
-                v-if="filePreviewUrl"
+                v-if="directPreviewUrl"
                 class="flex justify-center overflow-hidden rounded-(--radius-lg) border border-(--border-primary) bg-(--bg-surface-sunken)"
               >
-                <img :src="filePreviewUrl" alt="Preview" class="max-h-64" />
+                <img :src="directPreviewUrl" alt="Preview" class="max-h-64" />
               </div>
 
               <div class="flex justify-end gap-2 mt-2">
@@ -390,9 +390,9 @@ onBeforeUnmount(() => {
                 />
                 <Button
                   label="Upload"
-                  :disabled="!selectedFile || uploading"
+                  :disabled="!directFile || uploading"
                   :loading="uploading"
-                  @click="handleUpload(selectedFile)"
+                  @click="handleUpload(directFile)"
                 />
               </div>
             </div>
@@ -433,56 +433,5 @@ onBeforeUnmount(() => {
   background: var(--bg-surface-raised);
   border: 1px solid var(--border-primary);
   border-radius: var(--radius-lg);
-}
-
-/* ponytail: override PrimeVue theme's width:100% on ImageCompare */
-:deep(.p-imagecompare) {
-  width: 200px !important;
-}
-
-::deep(.weapon-icon-compare .p-imagecompare-slider::-webkit-slider-thumb) {
-  width: 2.75rem;
-  height: 2.75rem;
-  border: 3px solid var(--accent-strong);
-  background: var(--bg-surface);
-  box-shadow:
-    0 0 0 2px var(--bg-overlay),
-    var(--shadow-md);
-}
-
-::deep(.weapon-icon-compare .p-imagecompare-slider:hover::-webkit-slider-thumb),
-::deep(.weapon-icon-compare .p-imagecompare-slider:focus-visible::-webkit-slider-thumb),
-::deep(.weapon-icon-compare .p-imagecompare-slider:active::-webkit-slider-thumb),
-::deep(.weapon-icon-compare .p-imagecompare-slider::-webkit-slider-thumb:hover),
-::deep(.weapon-icon-compare .p-imagecompare-slider::-webkit-slider-thumb:active) {
-  width: 2.75rem;
-  height: 2.75rem;
-  border: 3px solid var(--accent-strong);
-  background: var(--bg-surface);
-  box-shadow:
-    0 0 0 2px var(--bg-overlay),
-    var(--shadow-md);
-}
-
-::deep(.weapon-icon-compare .p-imagecompare-slider::-moz-range-thumb) {
-  width: 2.75rem;
-  height: 2.75rem;
-  border: 3px solid var(--accent-strong);
-  background: var(--bg-surface);
-  box-shadow:
-    0 0 0 2px var(--bg-overlay),
-    var(--shadow-md);
-}
-
-::deep(.weapon-icon-compare .p-imagecompare-slider:hover::-moz-range-thumb),
-::deep(.weapon-icon-compare .p-imagecompare-slider:focus-visible::-moz-range-thumb),
-::deep(.weapon-icon-compare .p-imagecompare-slider:active::-moz-range-thumb) {
-  width: 2.75rem;
-  height: 2.75rem;
-  border: 3px solid var(--accent-strong);
-  background: var(--bg-surface);
-  box-shadow:
-    0 0 0 2px var(--bg-overlay),
-    var(--shadow-md);
 }
 </style>

@@ -1,6 +1,7 @@
 <script setup>
+import AppIcon from "@/components/ui/AppIcon.vue";
 defineProps({
-  icon: { type: String, default: "pi pi-inbox" },
+  icon: { type: String, default: "inbox" },
   title: { type: String, required: true },
   description: String,
 });
@@ -8,7 +9,7 @@ defineProps({
 
 <template>
   <div class="empty-state-panel">
-    <i :class="icon" aria-hidden="true"></i>
+    <AppIcon :name="icon" aria-hidden="true" />
     <strong>{{ title }}</strong>
     <p v-if="description">{{ description }}</p>
     <slot />
@@ -28,7 +29,7 @@ defineProps({
   text-align: center;
 }
 
-.empty-state-panel > i {
+.empty-state-panel > svg {
   color: var(--accent);
   font-size: var(--text-2xl);
 }

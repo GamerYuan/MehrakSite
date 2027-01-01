@@ -1,4 +1,5 @@
 <script setup>
+import AppIcon from "@/components/ui/AppIcon.vue";
 import { computed, onMounted, onUnmounted, ref } from "vue";
 import { useRoute } from "vue-router";
 import ThemeToggle from "./ThemeToggle.vue";
@@ -92,7 +93,7 @@ onUnmounted(() => mediaQuery?.removeEventListener("change", updateMobile));
         :aria-pressed="collapsed"
         @click="toggleCollapsed"
       >
-        <i :class="collapsed ? 'pi pi-angle-right' : 'pi pi-angle-left'" aria-hidden="true"></i>
+        <AppIcon :name="collapsed ? 'angle-right' : 'angle-left'" aria-hidden="true" />
       </button>
       <button
         ref="closeButton"
@@ -101,7 +102,7 @@ onUnmounted(() => mediaQuery?.removeEventListener("change", updateMobile));
         aria-label="Close menu"
         @click="close(true)"
       >
-        <i class="pi pi-times" aria-hidden="true"></i>
+        <AppIcon name="times" aria-hidden="true" />
       </button>
     </div>
 
@@ -116,7 +117,7 @@ onUnmounted(() => mediaQuery?.removeEventListener("change", updateMobile));
           aria-label="Overview"
           @click="close(true)"
         >
-          <i class="pi pi-compass" aria-hidden="true"></i><span>Overview</span>
+          <AppIcon name="compass" aria-hidden="true" /><span>Overview</span>
         </router-link>
       </section>
 
@@ -149,7 +150,7 @@ onUnmounted(() => mediaQuery?.removeEventListener("change", updateMobile));
           aria-label="Users"
           @click="close(true)"
         >
-          <i class="pi pi-users" aria-hidden="true"></i><span>Users</span>
+          <AppIcon name="users" aria-hidden="true" /><span>Users</span>
         </router-link>
         <router-link
           to="/dashboard/docs"
@@ -159,7 +160,7 @@ onUnmounted(() => mediaQuery?.removeEventListener("change", updateMobile));
           aria-label="Documentation"
           @click="close(true)"
         >
-          <i class="pi pi-book" aria-hidden="true"></i><span>Documentation</span>
+          <AppIcon name="book" aria-hidden="true" /><span>Documentation</span>
         </router-link>
         <router-link
           v-if="isSuperAdmin"
@@ -170,7 +171,7 @@ onUnmounted(() => mediaQuery?.removeEventListener("change", updateMobile));
           aria-label="Asset cleanup"
           @click="close(true)"
         >
-          <i class="pi pi-trash" aria-hidden="true"></i><span>Asset cleanup</span>
+          <AppIcon name="trash" aria-hidden="true" /><span>Asset cleanup</span>
         </router-link>
         <router-link
           v-if="isSuperAdmin"
@@ -181,7 +182,7 @@ onUnmounted(() => mediaQuery?.removeEventListener("change", updateMobile));
           aria-label="Release notes"
           @click="close(true)"
         >
-          <i class="pi pi-megaphone" aria-hidden="true"></i><span>Release notes</span>
+          <AppIcon name="megaphone" aria-hidden="true" /><span>Release notes</span>
         </router-link>
         <a
           v-if="isSuperAdmin"
@@ -192,7 +193,7 @@ onUnmounted(() => mediaQuery?.removeEventListener("change", updateMobile));
           aria-label="Seaweed Filer"
           @click="close(true)"
         >
-          <i class="pi pi-external-link" aria-hidden="true"></i><span>Seaweed Filer</span>
+          <AppIcon name="external-link" aria-hidden="true" /><span>Seaweed Filer</span>
         </a>
       </section>
     </nav>
@@ -215,8 +216,9 @@ onUnmounted(() => mediaQuery?.removeEventListener("change", updateMobile));
         :disabled="logoutStatus === 'pending'"
         @click="handleLogout"
       >
-        <i class="pi pi-sign-out" aria-hidden="true"></i
-        ><span>{{ logoutStatus === "pending" ? "Signing out…" : "Log out" }}</span>
+        <AppIcon name="sign-out" /><span>{{
+          logoutStatus === "pending" ? "Signing out…" : "Log out"
+        }}</span>
       </button>
     </footer>
   </aside>
@@ -341,7 +343,7 @@ onUnmounted(() => mediaQuery?.removeEventListener("change", updateMobile));
   background: color-mix(in oklch, var(--game-color) 14%, transparent);
   color: var(--text-primary);
 }
-.nav-item i {
+.nav-item svg {
   width: 1rem;
   text-align: center;
 }
@@ -441,7 +443,7 @@ onUnmounted(() => mediaQuery?.removeEventListener("change", updateMobile));
   gap: 0;
 }
 
-.sidebar--collapsed .nav-item i {
+.sidebar--collapsed .nav-item svg {
   width: auto;
   font-size: var(--text-lg);
 }

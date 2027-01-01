@@ -1,11 +1,12 @@
 <script setup>
+import AppIcon from "@/components/ui/AppIcon.vue";
 import { computed, onMounted } from "vue";
-import Button from "primevue/button";
-import Dialog from "primevue/dialog";
-import InputText from "primevue/inputtext";
-import Message from "primevue/message";
-import Password from "primevue/password";
-import ProgressSpinner from "primevue/progressspinner";
+import Button from "@/components/ui/Button.vue";
+import Dialog from "@/components/ui/Dialog.vue";
+import InputText from "@/components/ui/InputText.vue";
+import Alert from "@/components/ui/Alert.vue";
+import Password from "@/components/ui/Password.vue";
+import Spinner from "@/components/ui/Spinner.vue";
 import EmptyState from "../components/ui/EmptyState.vue";
 import PageHeader from "../components/ui/PageHeader.vue";
 import StatusPill from "../components/ui/StatusPill.vue";
@@ -63,10 +64,10 @@ onMounted(fetchProfiles);
     />
 
     <div v-if="loading" class="state-panel" role="status">
-      <ProgressSpinner style="width: 2rem; height: 2rem" strokeWidth="4" />
+      <Spinner style="width: 2rem; height: 2rem" strokeWidth="4" />
       <span>Loading account...</span>
     </div>
-    <Message v-else-if="error" severity="error" :closable="false">{{ error }}</Message>
+    <Alert v-else-if="error" severity="error">{{ error }}</Alert>
 
     <template v-else-if="user">
       <SurfaceCard
@@ -79,14 +80,14 @@ onMounted(fetchProfiles);
           <p class="discord-id">Discord ID: {{ user.discordUserId }}</p>
         </div>
         <div class="access-tags">
-          <StatusPill v-if="user.isRootUser" icon="pi pi-star-fill" tone="warn">Root</StatusPill>
-          <StatusPill v-if="user.isSuperAdmin" icon="pi pi-shield" tone="success">
+          <StatusPill v-if="user.isRootUser" icon="star-fill" tone="warn">Root</StatusPill>
+          <StatusPill v-if="user.isSuperAdmin" icon="shield" tone="success">
             Super admin
           </StatusPill>
           <StatusPill
             v-for="permission in user.gameWritePermissions || []"
             :key="permission"
-            icon="pi pi-key"
+            icon="key"
             tone="info"
           >
             {{ formatPermission(permission) }}
@@ -112,7 +113,7 @@ onMounted(fetchProfiles);
             >
               <img :src="game.logo" alt="" width="32" height="32" />
               <span>{{ game.label }}</span>
-              <i class="pi pi-arrow-right" aria-hidden="true"></i>
+              <AppIcon name="arrow-right" aria-hidden="true" />
             </RouterLink>
           </div>
         </SurfaceCard>
@@ -145,11 +146,11 @@ onMounted(fetchProfiles);
             </p>
           </div>
           <div class="section-actions">
-            <Button label="Add profile" icon="pi pi-plus" size="small" @click="openAddModal" />
+            <Button label="Add profile" icon="plus" size="small" @click="openAddModal" />
             <Button
               v-if="profiles.length"
               label="Delete all"
-              icon="pi pi-trash"
+              icon="trash"
               size="small"
               severity="danger"
               outlined
@@ -159,19 +160,19 @@ onMounted(fetchProfiles);
         </div>
 
         <div v-if="profilesLoading" class="state-panel" role="status">
-          <ProgressSpinner style="width: 2rem; height: 2rem" strokeWidth="4" />
+          <Spinner style="width: 2rem; height: 2rem" strokeWidth="4" />
           <span>Loading profiles...</span>
         </div>
 
         <EmptyState
           v-else-if="!profiles.length"
-          icon="pi pi-user-plus"
+          icon="user-plus"
           title="No profiles registered"
           description="Add a HoYoLAB profile before generating account-linked cards."
         >
           <a href="/docs" target="_blank" rel="noopener noreferrer"
-            >Open profile guide <i class="pi pi-external-link" aria-hidden="true"></i
-          ></a>
+            >Open profile guide <AppIcon name="external-link"
+          /></a>
         </EmptyState>
 
         <div v-else class="profile-grid">
@@ -195,10 +196,10 @@ onMounted(fetchProfiles);
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Open in HoYoLAB <i class="pi pi-external-link" aria-hidden="true"></i>
+                  Open in HoYoLAB <AppIcon name="external-link" aria-hidden="true" />
                 </a>
                 <Button
-                  icon="pi pi-pencil"
+                  icon="pencil"
                   size="small"
                   text
                   rounded
@@ -206,7 +207,7 @@ onMounted(fetchProfiles);
                   @click="openEditModal(profile)"
                 />
                 <Button
-                  icon="pi pi-trash"
+                  icon="trash"
                   size="small"
                   text
                   rounded
@@ -512,7 +513,7 @@ onMounted(fetchProfiles);
   color: var(--text-secondary);
 }
 .section-actions,
-.section-actions :deep(.p-button),
+.section-actions :deep([data-slot="button"]),
 .form-actions > div {
   display: flex;
   gap: var(--space-2);
@@ -707,9 +708,14 @@ onMounted(fetchProfiles);
   .game-links {
     grid-template-columns: minmax(0, 1fr);
   }
-  .section-actions,
-  .section-actions :deep(.p-button) {
-    width: 100%;
+  .section-actions :deep([data-slot="button"]) {
+    flex: 1 1 0;
+  }
+  .profile-card > header {
+    flex-wrap: wrap;
+  }
+  .row-actions {
+    justify-content: flex-start;
   }
   .form-actions {
     align-items: stretch;
